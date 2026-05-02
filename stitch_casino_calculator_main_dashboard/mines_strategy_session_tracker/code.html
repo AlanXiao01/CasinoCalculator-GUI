@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@700&amp;family=Noto+Serif:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#584400",
+                        "surface": "#111319",
+                        "secondary-container": "#00a572",
+                        "inverse-primary": "#775a00",
+                        "on-primary-container": "#624a00",
+                        "primary-fixed-dim": "#edc152",
+                        "on-surface": "#e1e2ea",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#005236",
+                        "tertiary-container": "#e1bb51",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "#272a30",
+                        "secondary": "#4edea3",
+                        "on-background": "#e1e2ea",
+                        "on-surface-variant": "#d1c5b0",
+                        "on-secondary-container": "#00311f",
+                        "on-tertiary": "#3d2e00",
+                        "on-primary-fixed": "#251a00",
+                        "inverse-on-surface": "#2e3036",
+                        "primary-container": "#e5b94b",
+                        "secondary-fixed": "#6ffbbe",
+                        "inverse-surface": "#e1e2ea",
+                        "background": "#111319",
+                        "on-primary": "#3f2e00",
+                        "surface-container": "#1d2025",
+                        "surface-container-highest": "#32353b",
+                        "on-primary-fixed-variant": "#5a4300",
+                        "outline": "#9a8f7c",
+                        "surface-variant": "#32353b",
+                        "tertiary": "#fed76a",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-container-lowest": "#0b0e13",
+                        "on-secondary-fixed": "#002113",
+                        "outline-variant": "#4e4636",
+                        "surface-bright": "#36393f",
+                        "surface-dim": "#111319",
+                        "primary-fixed": "#ffdf99",
+                        "on-tertiary-container": "#604b00",
+                        "surface-container-low": "#191c21",
+                        "tertiary-fixed-dim": "#e9c258",
+                        "on-secondary": "#003824",
+                        "primary": "#ffd675",
+                        "surface-tint": "#edc152",
+                        "tertiary-fixed": "#ffdf90"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "gutter": "20px",
+                        "xl": "64px",
+                        "sm": "16px",
+                        "lg": "40px",
+                        "md": "24px",
+                        "margin": "32px",
+                        "xs": "8px"
+                    },
+                    "fontFamily": {
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Cormorant Garamond"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Cormorant Garamond"],
+                        "noto-serif": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "data-lg": ["32px", {"lineHeight": "1.0", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(17, 19, 25, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(229, 185, 75, 0.1);
+        }
+        .glow-gold {
+            box-shadow: 0 0 15px rgba(229, 185, 75, 0.2);
+        }
+        .glow-green {
+            box-shadow: 0 0 15px rgba(0, 165, 114, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl border-b border-amber-500/20 shadow-2xl shadow-amber-500/10 flex justify-between items-center h-16 px-8 w-full max-w-full">
+<div class="flex items-center gap-2">
+<span class="text-2xl font-black text-amber-500 tracking-tighter uppercase font-noto-serif">ELITE PRECISION</span>
+</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="font-noto-serif text-sm tracking-tight text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Strategy</a>
+<a class="font-noto-serif text-sm tracking-tight text-amber-400 border-b-2 border-amber-500 pb-1 hover:text-amber-200 transition-colors duration-300" href="#">Calculators</a>
+<a class="font-noto-serif text-sm tracking-tight text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Session Tracker</a>
+<a class="font-noto-serif text-sm tracking-tight text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Analytics</a>
+</nav>
+<div class="flex items-center space-x-4">
+<button class="material-symbols-outlined text-amber-500 hover:text-amber-200 transition-all">account_balance_wallet</button>
+<button class="material-symbols-outlined text-amber-500 hover:text-amber-200 transition-all">settings</button>
+<button class="material-symbols-outlined text-amber-500 hover:text-amber-200 transition-all">notifications</button>
+<div class="w-8 h-8 rounded-full border border-amber-500/30 overflow-hidden">
+<img alt="User Premium Avatar" class="w-full h-full object-cover" data-alt="A sophisticated close-up portrait of a professional man in high-end business attire, set against a dark, out-of-focus luxury interior with warm golden ambient lighting. The style is cinematic and high-contrast, reflecting an elite professional aesthetic with deep blacks and rich golden highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYMjOEqLdJY-MfRwV1MbozN-6sfQbYTcqYiviztafwnrrxKGEQeWZL9rAQE2WKgfm7gdpzwD2h2IK8q4ie9k2pkceSgTe9s90NzOVyd-J7rBGlb7aP9xqlUctmRNObLIYfSyiYgmc3hfLRLvagzEHgIzqr-pLWzV5AuvKtmM6jIJRCfeVxW91C0uD51VuWvDwJiJwbEGDU__qWysuzv9EWI7ys77D14-IBreDo_Od9BsXPLcXokwxIUKyAHllUwcHM-RZ6MZuhFpfa"/>
+</div>
+</div>
+</header>
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-16 h-screen w-64 border-r border-amber-500/10 bg-slate-950 flex flex-col py-6 space-y-4">
+<div class="px-6 mb-4">
+<div class="flex items-center space-x-3 p-3 rounded bg-amber-500/5 border border-amber-500/10">
+<div class="w-10 h-10 bg-amber-500/20 flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-amber-500">diamond</span>
+</div>
+<div>
+<p class="font-noto-serif uppercase tracking-widest text-xs text-amber-500 font-bold">The Vault</p>
+<p class="text-[10px] text-slate-500 tracking-widest uppercase">Elite Tier</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center space-x-4 px-6 py-3 font-noto-serif uppercase tracking-widest text-xs text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all" href="#">
+<span class="material-symbols-outlined">playing_cards</span>
+<span>Blackjack</span>
+</a>
+<a class="flex items-center space-x-4 px-6 py-3 font-noto-serif uppercase tracking-widest text-xs text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all" href="#">
+<span class="material-symbols-outlined">person_heart</span>
+<span>Baccarat</span>
+</a>
+<a class="flex items-center space-x-4 px-6 py-3 font-noto-serif uppercase tracking-widest text-xs bg-amber-500/10 text-amber-500 border-l-4 border-amber-500" href="#">
+<span class="material-symbols-outlined">casino</span>
+<span>Mines Specialist</span>
+</a>
+<a class="flex items-center space-x-4 px-6 py-3 font-noto-serif uppercase tracking-widest text-xs text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all" href="#">
+<span class="material-symbols-outlined">diamond</span>
+<span>Roulette</span>
+</a>
+<a class="flex items-center space-x-4 px-6 py-3 font-noto-serif uppercase tracking-widest text-xs text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all" href="#">
+<span class="material-symbols-outlined">token</span>
+<span>Crypto Originals</span>
+</a>
+</nav>
+<div class="px-6 py-4 mt-auto">
+<button class="w-full py-3 bg-amber-500 text-slate-950 font-bold text-xs uppercase tracking-widest rounded hover:bg-amber-400 transition-colors">Upgrade to Pro</button>
+</div>
+</aside>
+<!-- Main Content Arena -->
+<main class="ml-64 pt-24 px-margin pb-xl min-h-screen">
+<div class="max-w-[1440px] mx-auto grid grid-cols-12 gap-gutter">
+<!-- Header Section -->
+<div class="col-span-12 mb-lg">
+<h1 class="font-display-lg text-display-lg text-primary leading-tight">Mines Analytics Terminal</h1>
+<p class="font-body-md text-on-surface-variant max-w-2xl mt-xs">Real-time probability mapping and expected value calculations for high-stakes Mines sessions. Optimize your cashout strategy with clinical precision.</p>
+</div>
+<!-- Left Column: The Mines Grid -->
+<div class="col-span-12 lg:col-span-7">
+<div class="glass-panel p-md rounded-xl">
+<div class="flex justify-between items-center mb-md">
+<div class="flex items-center gap-4">
+<span class="text-label-sm uppercase text-outline">Configuration</span>
+<div class="flex bg-surface-container rounded-lg p-1 border border-outline-variant">
+<button class="px-4 py-1 text-label-sm bg-primary text-on-primary rounded">3 Mines</button>
+<button class="px-4 py-1 text-label-sm text-on-surface-variant">5 Mines</button>
+<button class="px-4 py-1 text-label-sm text-on-surface-variant">13 Mines</button>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-sm uppercase text-outline">Stake:</span>
+<span class="font-data-lg text-amber-400">0.0500 BTC</span>
+</div>
+</div>
+<!-- 5x5 Mines Grid -->
+<div class="grid grid-cols-5 gap-3 aspect-square max-w-[500px] mx-auto">
+<!-- Simulated Tiles -->
+<!-- Row 1 -->
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-secondary-container/20 border border-secondary/50 rounded-lg flex items-center justify-center glow-green">
+<span class="material-symbols-outlined text-4xl text-secondary" style="font-variation-settings: 'FILL' 1;">diamond</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<!-- Row 2 -->
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-secondary-container/20 border border-secondary/50 rounded-lg flex items-center justify-center glow-green">
+<span class="material-symbols-outlined text-4xl text-secondary" style="font-variation-settings: 'FILL' 1;">diamond</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<!-- Row 3 -->
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<!-- Row 4-5 (Pattern continuation) -->
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-error-container/20 border border-error/50 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-error" style="font-variation-settings: 'FILL' 1;">explosion</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+<div class="bg-surface-container-highest border border-outline-variant rounded-lg flex items-center justify-center cursor-pointer hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-700 group-hover:text-primary/30">square</span>
+</div>
+</div>
+<div class="mt-md flex gap-4">
+<button class="flex-1 py-4 bg-primary text-on-primary font-bold uppercase tracking-widest rounded-lg glow-gold hover:opacity-90 transition-all">Bet / New Game</button>
+<button class="flex-1 py-4 border border-secondary text-secondary font-bold uppercase tracking-widest rounded-lg hover:bg-secondary/10 transition-all">Cashout 1.25x</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Analytics & Session Tracking -->
+<div class="col-span-12 lg:col-span-5 space-y-gutter">
+<!-- Recommendation Banner -->
+<div class="glass-panel border-l-4 border-l-primary p-md rounded-xl">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">CASH OUT NOW</h3>
+<p class="text-label-sm text-outline uppercase tracking-wider">Optimal EV Threshold Reached</p>
+</div>
+<div class="text-right">
+<span class="font-data-lg text-primary">1.25x</span>
+<p class="text-[10px] text-on-surface-variant">Current Multiplier</p>
+</div>
+</div>
+<div class="mt-sm pt-sm border-t border-outline-variant flex justify-between items-center">
+<span class="font-body-md text-on-surface">Next Hit Prob:</span>
+<span class="font-data-lg text-secondary text-2xl">84.2%</span>
+</div>
+</div>
+<!-- Multiplier Table -->
+<div class="glass-panel p-md rounded-xl">
+<h3 class="text-label-sm text-outline uppercase tracking-widest mb-md border-b border-outline-variant pb-2">Multiplier Dynamics (3 Mines)</h3>
+<div class="space-y-3">
+<div class="flex justify-between text-label-sm">
+<span class="w-16">Step</span>
+<span class="w-24 text-center">Multiplier</span>
+<span class="w-24 text-center">Win %</span>
+<span class="w-20 text-right">EV</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30 text-on-surface-variant">
+<span class="w-16 font-data-lg text-sm text-on-surface">1</span>
+<span class="w-24 text-center font-data-lg text-sm">1.12x</span>
+<span class="w-24 text-center font-data-lg text-sm">88.0%</span>
+<span class="w-20 text-right font-data-lg text-sm text-secondary">+0.04</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30 bg-primary/5 -mx-4 px-4 border-l-2 border-l-primary">
+<span class="w-16 font-data-lg text-sm text-primary">2</span>
+<span class="w-24 text-center font-data-lg text-sm text-primary">1.25x</span>
+<span class="w-24 text-center font-data-lg text-sm text-primary">77.3%</span>
+<span class="w-20 text-right font-data-lg text-sm text-primary">+0.09</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30 text-on-surface-variant">
+<span class="w-16 font-data-lg text-sm">3</span>
+<span class="w-24 text-center font-data-lg text-sm">1.41x</span>
+<span class="w-24 text-center font-data-lg text-sm">67.8%</span>
+<span class="w-20 text-right font-data-lg text-sm text-error">-0.02</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30 text-on-surface-variant">
+<span class="w-16 font-data-lg text-sm">4</span>
+<span class="w-24 text-center font-data-lg text-sm">1.61x</span>
+<span class="w-24 text-center font-data-lg text-sm">59.2%</span>
+<span class="w-20 text-right font-data-lg text-sm text-error">-0.08</span>
+</div>
+</div>
+</div>
+<!-- Session Stats -->
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-panel p-sm rounded-xl">
+<p class="text-[10px] text-outline uppercase tracking-widest mb-1">Session Profit</p>
+<p class="font-data-lg text-secondary text-2xl">+0.0412 BTC</p>
+<div class="h-1 bg-surface-variant mt-3 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[65%]"></div>
+</div>
+</div>
+<div class="glass-panel p-sm rounded-xl">
+<p class="text-[10px] text-outline uppercase tracking-widest mb-1">Stop Limit</p>
+<p class="font-data-lg text-error text-2xl">-0.1000 BTC</p>
+<div class="h-1 bg-surface-variant mt-3 rounded-full overflow-hidden">
+<div class="h-full bg-error w-[15%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Data Tiles -->
+<div class="col-span-12 grid grid-cols-1 md:grid-cols-4 gap-gutter mt-lg">
+<div class="glass-panel p-md rounded-xl flex items-center justify-between">
+<div>
+<p class="text-label-sm text-outline uppercase">Win Rate</p>
+<p class="font-data-lg text-secondary">72.4%</p>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-50 text-4xl">trending_up</span>
+</div>
+<div class="glass-panel p-md rounded-xl flex items-center justify-between">
+<div>
+<p class="text-label-sm text-outline uppercase">True Count</p>
+<p class="font-data-lg text-primary">14/25</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-50 text-4xl">grid_view</span>
+</div>
+<div class="glass-panel p-md rounded-xl flex items-center justify-between">
+<div>
+<p class="text-label-sm text-outline uppercase">Best Cashout</p>
+<p class="font-data-lg text-on-surface">3.45x</p>
+</div>
+<span class="material-symbols-outlined text-on-surface opacity-50 text-4xl">military_tech</span>
+</div>
+<div class="glass-panel p-md rounded-xl flex items-center justify-between">
+<div>
+<p class="text-label-sm text-outline uppercase">Active Time</p>
+<p class="font-data-lg text-on-surface">02:14:50</p>
+</div>
+<span class="material-symbols-outlined text-on-surface opacity-50 text-4xl">schedule</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile only fallback) -->
+<footer class="md:hidden fixed bottom-0 w-full z-50 bg-slate-950/90 backdrop-blur-xl flex justify-around items-center h-16 shadow-2xl shadow-amber-500/10">
+<button class="flex flex-col items-center text-amber-500">
+<span class="material-symbols-outlined">casino</span>
+<span class="text-[10px] uppercase font-bold">Mines</span>
+</button>
+<button class="flex flex-col items-center text-slate-500">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="text-[10px] uppercase">Stats</span>
+</button>
+<button class="flex flex-col items-center text-slate-500">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-[10px] uppercase">Wallet</span>
+</button>
+<button class="flex flex-col items-center text-slate-500">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] uppercase">Setup</span>
+</button>
+</footer>
+</body></html>

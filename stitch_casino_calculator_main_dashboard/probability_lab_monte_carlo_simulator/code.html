@@ -1,0 +1,401 @@
+<html class="dark"><head>
+<meta charset="utf-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#ffdad6",
+                        "outline": "#9a8f7c",
+                        "error-container": "#93000a",
+                        "surface-tint": "#edc152",
+                        "on-secondary-container": "#00311f",
+                        "on-primary": "#3f2e00",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#4edea3",
+                        "tertiary-fixed": "#ffdf90",
+                        "tertiary-container": "#e1bb51",
+                        "secondary-container": "#00a572",
+                        "surface-container-high": "#272a30",
+                        "error": "#ffb4ab",
+                        "secondary": "#4edea3",
+                        "inverse-on-surface": "#2e3036",
+                        "on-primary-container": "#624a00",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary": "#fed76a",
+                        "primary-fixed-dim": "#edc152",
+                        "on-surface": "#e1e2ea",
+                        "on-primary-fixed": "#251a00",
+                        "surface-dim": "#111319",
+                        "on-surface-variant": "#d1c5b0",
+                        "surface-container": "#1d2025",
+                        "inverse-surface": "#e1e2ea",
+                        "background": "#111319",
+                        "on-secondary": "#003824",
+                        "surface-container-low": "#191c21",
+                        "inverse-primary": "#775a00",
+                        "on-tertiary-fixed": "#241a00",
+                        "primary-container": "#e5b94b",
+                        "tertiary-fixed-dim": "#e9c258",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary-fixed-variant": "#5a4300",
+                        "surface-container-highest": "#32353b",
+                        "on-tertiary-container": "#604b00",
+                        "surface": "#111319",
+                        "on-background": "#e1e2ea",
+                        "surface-variant": "#32353b",
+                        "primary-fixed": "#ffdf99",
+                        "surface-bright": "#36393f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "16px",
+                        "md": "24px",
+                        "margin": "32px",
+                        "lg": "40px",
+                        "xs": "8px",
+                        "xl": "64px",
+                        "gutter": "20px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Cormorant Garamond"],
+                        "display-lg": ["Cormorant Garamond"],
+                        "data-lg": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "600"}],
+                        "data-lg": ["32px", {"lineHeight": "1.0", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(17, 19, 25, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(229, 185, 75, 0.1);
+        }
+        .gold-glow {
+            box-shadow: 0 0 15px rgba(229, 185, 75, 0.15);
+        }
+        .chart-gradient {
+            background: linear-gradient(to top, rgba(0, 165, 114, 0.1), transparent);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl border-b border-amber-500/20 shadow-2xl shadow-amber-500/10 flex justify-between items-center h-16 px-8">
+<div class="text-2xl font-black text-amber-500 tracking-tighter uppercase">ELITE PRECISION</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-slate-400 font-noto-serif text-sm tracking-tight hover:text-amber-200 transition-colors duration-300" href="#">Strategy</a>
+<a class="text-slate-400 font-noto-serif text-sm tracking-tight hover:text-amber-200 transition-colors duration-300" href="#">Calculators</a>
+<a class="text-slate-400 font-noto-serif text-sm tracking-tight hover:text-amber-200 transition-colors duration-300" href="#">Session Tracker</a>
+<a class="text-slate-400 font-noto-serif text-sm tracking-tight hover:text-amber-200 transition-colors duration-300" href="#">Analytics</a>
+</nav>
+<div class="flex items-center space-x-6">
+<span class="material-symbols-outlined text-amber-500 cursor-pointer">account_balance_wallet</span>
+<span class="material-symbols-outlined text-amber-500 cursor-pointer">notifications</span>
+<div class="w-8 h-8 rounded-full border border-amber-500/30 overflow-hidden">
+<img alt="User Premium Avatar" class="w-full h-full object-cover" data-alt="A professional portrait of a high-net-worth individual in a tailored suit, set against a blurred background of a luxury casino lounge. The lighting is dramatic and warm, highlighting the sophisticated features of the persona. The overall aesthetic is one of calm authority and elite status, perfectly matching the deep charcoal and gold theme of the platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGBMHpXAF7YSHnMc_w5q7NuPxFiTB6cMvMwc_cnkUWv9pZdBBq9fa8bN5iDsT_qU1dw7IaO419dwRQ-YPUbyNuSKZ9iLzPKDWCzLsGXDvKmIvUR1KAvLUtkTneuGDy5vXAhJJ4-3VoCzWY1SdE3HGllAoYiQe4m4hIhf5KVtzZdkaCL1GEaCPgF0bSPVnAGVnqYJrJgm7snhHt8pvp6vwt_JF-BXnVccyFXcXtB_BUQzuhcMKWNDTDL4exort4HSLv3eNGSRM6me7G"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation Anchor -->
+<aside class="fixed left-0 top-16 h-screen w-64 bg-slate-950 border-r border-amber-500/20 flex flex-col py-6 space-y-4">
+<div class="px-6 mb-8">
+<div class="text-amber-500 font-bold font-noto-serif uppercase tracking-widest text-xs">The Vault</div>
+<div class="text-slate-500 text-[10px] uppercase tracking-tighter">Elite Tier Status</div>
+</div>
+<nav class="flex-1">
+<div class="space-y-1">
+<a class="flex items-center px-6 py-3 space-x-4 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-noto-serif uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined">playing_cards</span>
+<span>Blackjack</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-4 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-noto-serif uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined">person_heart</span>
+<span>Baccarat</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-4 bg-amber-500/10 text-amber-500 border-l-4 border-amber-500 font-noto-serif uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Probability Lab</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-4 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-noto-serif uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined">casino</span>
+<span>Craps</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-4 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-noto-serif uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined">token</span>
+<span>Crypto Originals</span>
+</a>
+</div>
+</nav>
+<div class="px-6 py-4">
+<button class="w-full py-3 bg-amber-500/10 border border-amber-500/40 text-amber-500 text-xs font-bold uppercase tracking-widest hover:bg-amber-500 hover:text-slate-950 transition-all">
+                Upgrade to Pro
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-margin min-h-screen">
+<div class="max-w-[1400px] mx-auto space-y-md">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface">Probability Lab</h1>
+<p class="text-outline font-body-md mt-base italic">Advanced Monte Carlo Simulation Engine v4.2</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface-container-highest px-md py-sm border border-outline-variant text-label-sm uppercase tracking-widest flex items-center gap-xs hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export Data
+                    </button>
+<button class="bg-primary-container text-on-primary-container px-md py-sm font-bold text-label-sm uppercase tracking-widest gold-glow hover:brightness-110 transition-all">
+                        Run 1M Simulations
+                    </button>
+</div>
+</div>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Column: Parameters -->
+<div class="col-span-12 lg:col-span-3 space-y-gutter">
+<div class="glass-panel p-sm">
+<h3 class="text-label-sm text-primary uppercase mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+                            Game Parameters
+                        </h3>
+<div class="space-y-md">
+<div>
+<div class="flex justify-between mb-xs">
+<label class="text-label-sm text-outline">House Edge</label>
+<span class="text-data-lg text-xs font-data-lg">0.52%</span>
+</div>
+<input class="w-full accent-primary h-1 bg-surface-container-highest rounded-full appearance-none" type="range"/>
+</div>
+<div>
+<div class="flex justify-between mb-xs">
+<label class="text-label-sm text-outline">Payout Variance</label>
+<span class="text-data-lg text-xs font-data-lg">1.15σ</span>
+</div>
+<input class="w-full accent-primary h-1 bg-surface-container-highest rounded-full appearance-none" type="range"/>
+</div>
+<div>
+<label class="text-label-sm text-outline block mb-xs">Betting Strategy</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface p-xs text-body-md focus:border-primary outline-none">
+<option>Full Kelly Criterion</option>
+<option>Fractional Kelly (0.5)</option>
+<option>Martingale Hybrid</option>
+<option>Fixed Unit (1%)</option>
+</select>
+</div>
+</div>
+</div>
+<div class="glass-panel p-sm border-l-4 border-secondary">
+<h3 class="text-label-sm text-secondary uppercase mb-md">Quick Analytics</h3>
+<div class="grid grid-cols-1 gap-sm">
+<div class="bg-surface-container-low p-xs">
+<p class="text-[10px] text-outline uppercase">Risk of Ruin</p>
+<p class="font-data-lg text-headline-md text-secondary">0.04%</p>
+</div>
+<div class="bg-surface-container-low p-xs">
+<p class="text-[10px] text-outline uppercase">Growth Multiplier</p>
+<p class="font-data-lg text-headline-md text-primary">12.4x</p>
+</div>
+<div class="bg-surface-container-low p-xs">
+<p class="text-[10px] text-outline uppercase">Est. Time to Goal</p>
+<p class="font-data-lg text-headline-md text-on-surface">14,200 <span class="text-xs">hands</span></p>
+</div>
+</div>
+</div>
+</div>
+<!-- Center: Main Trajectory Chart -->
+<div class="col-span-12 lg:col-span-9 glass-panel overflow-hidden flex flex-col">
+<div class="p-sm flex justify-between items-center border-b border-outline-variant/30">
+<span class="text-label-sm text-outline uppercase">Bankroll Trajectory: 1 Million Hands Simulation</span>
+<div class="flex gap-xs">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-[10px] text-outline">Mean</span>
+</div>
+<div class="flex items-center gap-xs ml-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-[10px] text-outline">95th Percentile</span>
+</div>
+</div>
+</div>
+<div class="flex-1 relative p-lg chart-gradient">
+<!-- Mock Chart Grid -->
+<div class="absolute inset-lg grid grid-cols-6 grid-rows-4 pointer-events-none">
+<div class="border-l border-b border-outline-variant/10"></div>
+<div class="border-l border-b border-outline-variant/10"></div>
+<div class="border-l border-b border-outline-variant/10"></div>
+<div class="border-l border-b border-outline-variant/10"></div>
+<div class="border-l border-b border-outline-variant/10"></div>
+<div class="border-l border-b border-outline-variant/10"></div>
+<div class="border-l border-b border-outline-variant/10"></div>
+<div class="border-l border-b border-outline-variant/10"></div>
+<div class="border-l border-b border-outline-variant/10"></div>
+<div class="border-l border-b border-outline-variant/10"></div>
+<div class="border-l border-b border-outline-variant/10"></div>
+<div class="border-l border-b border-outline-variant/10"></div>
+</div>
+<!-- Visualizing the chart path -->
+<svg class="w-full h-full relative z-10" preserveaspectratio="none" viewbox="0 0 1000 400">
+<path class="drop-shadow-[0_0_10px_rgba(78,222,163,0.5)]" d="M 0 350 Q 150 320 250 280 T 450 200 T 700 120 T 1000 40" fill="none" stroke="#4edea3" stroke-width="3"></path>
+<path d="M 0 350 Q 200 340 400 310 T 700 280 T 1000 250" fill="none" stroke="#ffd675" stroke-dasharray="8,4" stroke-width="1.5"></path>
+<circle cx="1000" cy="40" fill="#4edea3" r="4"></circle>
+</svg>
+<!-- Axis Labels -->
+<div class="absolute bottom-4 left-lg right-lg flex justify-between text-[10px] text-outline uppercase font-data-lg">
+<span>0 Hands</span>
+<span>250k</span>
+<span>500k</span>
+<span>750k</span>
+<span>1M Hands</span>
+</div>
+<div class="absolute left-4 top-lg bottom-lg flex flex-col justify-between text-[10px] text-outline uppercase font-data-lg [writing-mode:vertical-lr] rotate-180">
+<span>$1.2M</span>
+<span>$800k</span>
+<span>$400k</span>
+<span>$0.00</span>
+</div>
+</div>
+</div>
+<!-- Heat Map Section -->
+<div class="col-span-12 lg:col-span-8 glass-panel p-sm">
+<div class="flex justify-between items-center mb-md">
+<h3 class="text-label-sm text-primary uppercase">Risk of Ruin Heat Map</h3>
+<span class="text-[10px] text-outline italic">Sensitivity Analysis: Bankroll vs. Bet Size</span>
+</div>
+<div class="grid grid-cols-10 gap-1 h-48">
+<!-- Heatmap Grids -->
+<div class="bg-secondary opacity-10 border border-secondary/20"></div>
+<div class="bg-secondary opacity-20 border border-secondary/20"></div>
+<div class="bg-secondary opacity-30 border border-secondary/20"></div>
+<div class="bg-secondary opacity-40 border border-secondary/20"></div>
+<div class="bg-secondary opacity-50 border border-secondary/20"></div>
+<div class="bg-secondary opacity-60 border border-secondary/20"></div>
+<div class="bg-secondary opacity-70 border border-secondary/20"></div>
+<div class="bg-secondary opacity-80 border border-secondary/20"></div>
+<div class="bg-secondary opacity-90 border border-secondary/20"></div>
+<div class="bg-secondary border border-secondary/20"></div>
+<!-- More rows would go here in a real impl -->
+<div class="bg-error opacity-10 border border-error/20"></div>
+<div class="bg-error opacity-20 border border-error/20"></div>
+<div class="bg-error opacity-30 border border-error/20"></div>
+<div class="bg-error opacity-40 border border-error/20"></div>
+<div class="bg-primary opacity-50 border border-primary/20"></div>
+<div class="bg-primary opacity-60 border border-primary/20"></div>
+<div class="bg-primary opacity-70 border border-primary/20"></div>
+<div class="bg-primary opacity-80 border border-primary/20"></div>
+<div class="bg-primary opacity-90 border border-primary/20"></div>
+<div class="bg-primary border border-primary/20"></div>
+<div class="bg-error opacity-50 border border-error/20"></div>
+<div class="bg-error opacity-60 border border-error/20"></div>
+<div class="bg-error opacity-70 border border-error/20"></div>
+<div class="bg-error opacity-80 border border-error/20"></div>
+<div class="bg-error opacity-90 border border-error/20"></div>
+<div class="bg-error border border-error/20"></div>
+<div class="bg-error border border-error/20"></div>
+<div class="bg-error border border-error/20"></div>
+<div class="bg-error border border-error/20"></div>
+<div class="bg-error border border-error/20"></div>
+</div>
+<div class="mt-xs flex justify-between text-[10px] text-outline uppercase">
+<span>Low Stakes</span>
+<div class="flex items-center gap-xs">
+<span class="w-16 h-2 bg-gradient-to-r from-secondary via-primary to-error"></span>
+<span>Safe ➔ Ruin</span>
+</div>
+<span>Aggressive</span>
+</div>
+</div>
+<!-- Right Column: Probabilistic Outcomes -->
+<div class="col-span-12 lg:col-span-4 glass-panel p-sm">
+<h3 class="text-label-sm text-primary uppercase mb-md">Probabilistic Outcomes</h3>
+<div class="space-y-sm">
+<div class="flex items-center justify-between p-xs bg-surface-container-low border border-outline-variant/10">
+<div class="flex items-center gap-sm">
+<div class="w-1 h-8 bg-secondary"></div>
+<div>
+<p class="text-[10px] text-outline uppercase">Win Probability</p>
+<p class="text-body-md font-bold">52.41%</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+<div class="flex items-center justify-between p-xs bg-surface-container-low border border-outline-variant/10">
+<div class="flex items-center gap-sm">
+<div class="w-1 h-8 bg-primary"></div>
+<div>
+<p class="text-[10px] text-outline uppercase">Expected ROI</p>
+<p class="text-body-md font-bold">+18.5%</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<div class="flex items-center justify-between p-xs bg-surface-container-low border border-outline-variant/10">
+<div class="flex items-center gap-sm">
+<div class="w-1 h-8 bg-on-surface"></div>
+<div>
+<p class="text-[10px] text-outline uppercase">Sharpe Ratio</p>
+<p class="text-body-md font-bold">2.84</p>
+</div>
+</div>
+<span class="material-symbols-outlined">insights</span>
+</div>
+</div>
+<!-- Recommendation Card -->
+<div class="mt-lg p-sm bg-primary/10 border-l-4 border-primary glass-panel">
+<p class="font-headline-md text-primary text-headline-md mb-xs italic">Optimal Strategy Found</p>
+<p class="text-label-sm text-on-surface mb-sm">Simulation suggests shifting to a 0.75 Fractional Kelly to maximize long-term terminal wealth while maintaining a Ruin factor under 0.1%.</p>
+<button class="text-[10px] font-bold text-primary uppercase tracking-[0.2em] flex items-center gap-xs hover:gap-sm transition-all">
+                            Apply Strategy <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation for Mobile -->
+<footer class="md:hidden fixed bottom-0 w-full bg-slate-950 border-t border-amber-500/20 px-sm py-xs flex justify-around items-center z-50">
+<div class="flex flex-col items-center text-amber-500">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] uppercase font-bold mt-1">Lab</span>
+</div>
+<div class="flex flex-col items-center text-slate-500">
+<span class="material-symbols-outlined">playing_cards</span>
+<span class="text-[10px] uppercase font-bold mt-1">Play</span>
+</div>
+<div class="flex flex-col items-center text-slate-500">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] uppercase font-bold mt-1">Stats</span>
+</div>
+<div class="flex flex-col items-center text-slate-500">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] uppercase font-bold mt-1">Pro</span>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=Noto+Serif:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdf90",
+                    "surface-bright": "#36393f",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#191c21",
+                    "on-secondary-fixed": "#002113",
+                    "inverse-primary": "#775a00",
+                    "surface-variant": "#32353b",
+                    "primary": "#ffd675",
+                    "surface-container-lowest": "#0b0e13",
+                    "secondary-container": "#00a572",
+                    "background": "#111319",
+                    "error": "#ffb4ab",
+                    "on-tertiary": "#3d2e00",
+                    "on-primary-fixed": "#251a00",
+                    "inverse-surface": "#e1e2ea",
+                    "surface-dim": "#111319",
+                    "outline-variant": "#4e4636",
+                    "surface": "#111319",
+                    "tertiary-container": "#e1bb51",
+                    "secondary": "#4edea3",
+                    "on-background": "#e1e2ea",
+                    "tertiary-fixed-dim": "#e9c258",
+                    "outline": "#9a8f7c",
+                    "primary-fixed-dim": "#edc152",
+                    "on-tertiary-container": "#604b00",
+                    "on-primary-fixed-variant": "#5a4300",
+                    "on-primary": "#3f2e00",
+                    "on-surface-variant": "#d1c5b0",
+                    "primary-container": "#e5b94b",
+                    "primary-fixed": "#ffdf99",
+                    "on-secondary": "#003824",
+                    "on-primary-container": "#624a00",
+                    "on-error-container": "#ffdad6",
+                    "on-surface": "#e1e2ea",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed-variant": "#584400",
+                    "surface-container": "#1d2025",
+                    "secondary-fixed": "#6ffbbe",
+                    "inverse-on-surface": "#2e3036",
+                    "surface-tint": "#edc152",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-secondary-container": "#00311f",
+                    "tertiary": "#fed76a",
+                    "surface-container-highest": "#32353b",
+                    "surface-container-high": "#272a30"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "20px",
+                    "base": "4px",
+                    "xs": "8px",
+                    "md": "24px",
+                    "lg": "40px",
+                    "sm": "16px",
+                    "margin": "32px",
+                    "xl": "64px"
+            },
+            "fontFamily": {
+                    "data-lg": ["JetBrains Mono"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Cormorant Garamond"],
+                    "display-lg": ["Cormorant Garamond"],
+                    "noto-serif": ["Noto Serif"]
+            },
+            "fontSize": {
+                    "data-lg": ["32px", {"lineHeight": "1.0", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(17, 19, 25, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 214, 117, 0.1);
+        }
+        .keno-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 4px;
+        }
+        .plinko-peg-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl border-b border-amber-500/20 shadow-2xl shadow-amber-500/10 flex justify-between items-center h-16 px-8 w-full max-w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-amber-500 tracking-tighter uppercase font-noto-serif">ELITE PRECISION</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="font-noto-serif text-sm tracking-tight text-amber-400 border-b-2 border-amber-500 pb-1 hover:text-amber-200 transition-colors duration-300" href="#">Strategy</a>
+<a class="font-noto-serif text-sm tracking-tight text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Calculators</a>
+<a class="font-noto-serif text-sm tracking-tight text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Session Tracker</a>
+<a class="font-noto-serif text-sm tracking-tight text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-amber-500 hover:text-amber-200 transition-colors"><span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span></button>
+<button class="p-2 text-amber-500 hover:text-amber-200 transition-colors"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+<button class="p-2 text-amber-500 hover:text-amber-200 transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-secondary rounded-full shadow-[0_0_8px_rgba(78,222,163,0.6)]"></span>
+</button>
+<img alt="User Premium Avatar" class="w-8 h-8 rounded-full border border-amber-500/30" data-alt="A sophisticated headshot of a professional trader in his late 30s, featuring sharp focus and dramatic low-key studio lighting. He wears a dark, tailored suit that blends into the deep charcoal background, conveying an aura of calm authority and elite status. The color palette is restricted to deep blacks and subtle warm skin tones, echoing the premium UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ2ilKm1_65eoBociqlXkvD00Mgy7p_DYgr2wQFUunqfEJgZWVqUl2sMjIN3LFjAZDvge7geUVPrgwYb8k_h69eDch6LcVRbv6LMzw3SlHbVRilEsLAhC0Gg5Qit4CG_mCZhxLr_fC0iwvYEBDOC0998VGnDx7v3Z4-T3iW5EOM_kMEhgvcvLaqXsJsAO2H_HBNNoK1d29y_SDE1thPIeLX7wkgQsjhrfe5s91Lyl8m-In40bGeNSOGGXARa3bm8_H-QOG7sxXdheB"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-screen w-64 bg-slate-950 border-r border-amber-500/20 flex flex-col py-6 space-y-4 z-40">
+<div class="px-6 mb-4">
+<h3 class="font-noto-serif uppercase tracking-widest text-xs text-amber-500 font-bold">The Vault</h3>
+<p class="text-[10px] text-slate-500 tracking-tighter uppercase">Elite Tier Status</p>
+</div>
+<nav class="flex-1">
+<div class="flex items-center gap-3 px-6 py-3 bg-amber-500/10 text-amber-500 border-l-4 border-amber-500 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="casino">casino</span>
+<span class="font-noto-serif uppercase tracking-widest text-xs">Strategy Console</span>
+</div>
+<div class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="spades">playing_cards</span>
+<span class="font-noto-serif uppercase tracking-widest text-xs">Blackjack</span>
+</div>
+<div class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="hearts">person_heart</span>
+<span class="font-noto-serif uppercase tracking-widest text-xs">Baccarat</span>
+</div>
+<div class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="diamond">diamond</span>
+<span class="font-noto-serif uppercase tracking-widest text-xs">Roulette</span>
+</div>
+<div class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="token">token</span>
+<span class="font-noto-serif uppercase tracking-widest text-xs">Crypto Originals</span>
+</div>
+</nav>
+<div class="px-4 pb-8 space-y-4">
+<button class="w-full py-3 bg-gradient-to-r from-[#e5b94b] to-[#ffd76a] text-on-primary font-label-sm uppercase tracking-widest rounded-lg shadow-lg shadow-amber-500/20 active:scale-95 transition-transform">
+                Upgrade to Pro
+            </button>
+<div class="pt-4 border-t border-amber-500/10 space-y-2">
+<div class="flex items-center gap-3 px-2 py-2 text-slate-500 text-xs hover:text-amber-400 cursor-pointer">
+<span class="material-symbols-outlined text-sm" data-icon="help_outline">help_outline</span>
+<span>Support</span>
+</div>
+<div class="flex items-center gap-3 px-2 py-2 text-slate-500 text-xs hover:text-error cursor-pointer">
+<span class="material-symbols-outlined text-sm" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Arena -->
+<main class="ml-64 mt-16 p-margin min-h-screen">
+<div class="grid grid-cols-12 gap-gutter">
+<!-- SECTION HEADER: KENO -->
+<div class="col-span-12 flex items-center justify-between mb-4 border-b border-amber-500/10 pb-2">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shadow-[0_0_15px_rgba(255,214,117,0.2)]">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+</div>
+<div>
+<h1 class="font-headline-md text-primary uppercase tracking-widest">Keno Analysis</h1>
+<p class="font-label-sm text-outline-variant">PROBABILITY-DRIVEN PICK OPTIMIZATION</p>
+</div>
+</div>
+</div>
+<!-- Keno Interactive Board -->
+<div class="col-span-12 lg:col-span-7 glass-panel p-sm rounded-xl">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-label-sm text-on-surface tracking-widest uppercase">Select Picks (Max 10)</h2>
+<div class="flex gap-2">
+<button class="text-[10px] uppercase font-bold text-outline border border-outline/30 px-3 py-1 rounded hover:border-primary hover:text-primary transition-colors">Auto-Pick</button>
+<button class="text-[10px] uppercase font-bold text-outline border border-outline/30 px-3 py-1 rounded hover:border-error hover:text-error transition-colors">Clear</button>
+</div>
+</div>
+<div class="keno-grid">
+<!-- Numbers generated iteratively via logic (simulated for UI) -->
+<!-- Active number example (Pick 7) -->
+<div class="aspect-square flex items-center justify-center bg-surface-container-low text-outline-variant font-data-lg text-sm border border-outline/10 cursor-pointer hover:bg-surface-variant hover:border-primary/50 transition-all rounded-sm">1</div>
+<div class="aspect-square flex items-center justify-center bg-surface-container-low text-outline-variant font-data-lg text-sm border border-outline/10 cursor-pointer hover:bg-surface-variant hover:border-primary/50 transition-all rounded-sm">2</div>
+<div class="aspect-square flex items-center justify-center bg-primary text-on-primary font-data-lg text-sm border border-primary cursor-pointer shadow-[0_0_10px_rgba(255,214,117,0.4)] rounded-sm">3</div>
+<div class="aspect-square flex items-center justify-center bg-surface-container-low text-outline-variant font-data-lg text-sm border border-outline/10 cursor-pointer hover:bg-surface-variant hover:border-primary/50 transition-all rounded-sm">4</div>
+<div class="aspect-square flex items-center justify-center bg-surface-container-low text-outline-variant font-data-lg text-sm border border-outline/10 cursor-pointer hover:border-primary/50 transition-all rounded-sm">5</div>
+<!-- Row 1 continued -->
+<div class="aspect-square flex items-center justify-center bg-surface-container-low text-outline-variant font-data-lg text-sm border border-outline/10 rounded-sm">6</div>
+<div class="aspect-square flex items-center justify-center bg-primary text-on-primary font-data-lg text-sm border border-primary shadow-[0_0_10px_rgba(255,214,117,0.4)] rounded-sm">7</div>
+<div class="aspect-square flex items-center justify-center bg-surface-container-low text-outline-variant font-data-lg text-sm border border-outline/10 rounded-sm">8</div>
+<div class="aspect-square flex items-center justify-center bg-surface-container-low text-outline-variant font-data-lg text-sm border border-outline/10 rounded-sm">9</div>
+<div class="aspect-square flex items-center justify-center bg-surface-container-low text-outline-variant font-data-lg text-sm border border-outline/10 rounded-sm">10</div>
+<!-- Repeating pattern for the rest (conceptual) -->
+<div class="aspect-square flex items-center justify-center bg-surface-container-low text-outline-variant font-data-lg text-sm border border-outline/10 rounded-sm">...</div>
+<div class="aspect-square flex items-center justify-center bg-surface-container-low text-outline-variant font-data-lg text-sm border border-outline/10 rounded-sm">80</div>
+</div>
+</div>
+<!-- Paytable Optimizer -->
+<div class="col-span-12 lg:col-span-5 space-y-gutter">
+<div class="glass-panel p-sm rounded-xl border-l-4 border-primary">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-primary tracking-widest uppercase">Optimizer Recommendation</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="bolt">bolt</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-on-surface text-3xl">PICK 4</span>
+<span class="text-secondary font-label-sm">+1.2% EV Boost</span>
+</div>
+<p class="text-xs text-outline-variant mt-2 leading-relaxed">
+                        Based on the current house edge (3.5%), selecting 4 numbers yields the highest statistical return for short-session variance compared to your usual 8-pick strategy.
+                    </p>
+</div>
+<!-- Simulated Draws -->
+<div class="glass-panel p-sm rounded-xl">
+<h3 class="font-label-sm text-on-surface tracking-widest uppercase mb-4">Simulated Variance (100 Runs)</h3>
+<div class="space-y-3">
+<div class="flex justify-between text-[10px] text-outline-variant uppercase font-bold">
+<span>Outcome Range</span>
+<span>Frequency</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-16 text-[10px] font-data-lg">ZERO HIT</span>
+<div class="flex-1 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-slate-500 w-[62%]"></div>
+</div>
+<span class="w-8 text-[10px] font-data-lg">62%</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-16 text-[10px] font-data-lg">2 HITS</span>
+<div class="flex-1 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[28%]"></div>
+</div>
+<span class="w-8 text-[10px] font-data-lg">28%</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-16 text-[10px] font-data-lg">MAX HIT</span>
+<div class="flex-1 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[2%] shadow-[0_0_8px_rgba(78,222,163,0.5)]"></div>
+</div>
+<span class="w-8 text-[10px] font-data-lg">2%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION HEADER: PLINKO -->
+<div class="col-span-12 flex items-center justify-between mt-lg mb-4 border-b border-amber-500/10 pb-2">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary shadow-[0_0_15px_rgba(78,222,163,0.2)]">
+<span class="material-symbols-outlined" data-icon="change_history">change_history</span>
+</div>
+<div>
+<h1 class="font-headline-md text-secondary uppercase tracking-widest">Plinko Projection</h1>
+<p class="font-label-sm text-outline-variant">RISK &amp; BANKROLL DYNAMICS</p>
+</div>
+</div>
+</div>
+<!-- Plinko Control & Chart -->
+<div class="col-span-12 lg:col-span-8 glass-panel p-md rounded-xl">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+<!-- Settings -->
+<div class="md:col-span-1 space-y-md">
+<div>
+<label class="font-label-sm text-outline-variant block mb-3 uppercase">Risk Level</label>
+<div class="flex flex-col gap-2">
+<button class="w-full py-2 border border-secondary/20 bg-secondary/5 text-secondary text-xs font-bold rounded hover:bg-secondary/10 transition-colors">LOW</button>
+<button class="w-full py-2 border border-primary text-primary text-xs font-bold rounded shadow-[0_0_10px_rgba(255,214,117,0.2)]">MEDIUM</button>
+<button class="w-full py-2 border border-outline/20 text-outline-variant text-xs font-bold rounded hover:bg-white/5 transition-colors">HIGH</button>
+</div>
+</div>
+<div>
+<label class="font-label-sm text-outline-variant block mb-2 uppercase">Pin Rows</label>
+<div class="text-data-lg text-primary">14</div>
+</div>
+</div>
+<!-- Projection Chart -->
+<div class="md:col-span-3">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-label-sm text-on-surface tracking-widest uppercase">Likelihood of Ruin vs Multiplier (1000 Drops)</h3>
+<span class="text-[10px] text-secondary font-bold uppercase">Confidence: 94%</span>
+</div>
+<div class="relative h-64 w-full bg-surface-container-lowest/50 rounded border border-outline/5 overflow-hidden">
+<!-- SVG Chart Simulation -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 400 200">
+<defs>
+<lineargradient id="felt-grad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="rgba(78,222,163,0.3)"></stop>
+<stop offset="100%" stop-color="rgba(78,222,163,0)"></stop>
+</lineargradient>
+</defs>
+<path d="M0,180 Q50,150 100,160 T200,100 T300,120 T400,20 L400,200 L0,200 Z" fill="url(#felt-grad)"></path>
+<path d="M0,180 Q50,150 100,160 T200,100 T300,120 T400,20" fill="none" stroke="#ffd675" stroke-width="2"></path>
+<!-- Points with glow -->
+<circle class="drop-shadow-[0_0_8px_#ffd675]" cx="400" cy="20" fill="#ffd675" r="4"></circle>
+</svg>
+<div class="absolute bottom-4 left-4 text-[10px] text-slate-500 uppercase font-mono">0 Drops</div>
+<div class="absolute bottom-4 right-4 text-[10px] text-slate-500 uppercase font-mono">1000 Drops</div>
+<div class="absolute top-4 left-4 text-[10px] text-secondary uppercase font-mono">Profit Projection</div>
+<div class="absolute bottom-20 left-4 text-[10px] text-error uppercase font-mono opacity-50">Ruin Threshold</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Tracking Widget -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+<div class="glass-panel p-sm rounded-xl border border-secondary/20 shadow-xl">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary" data-icon="monitoring">monitoring</span>
+<h2 class="font-label-sm text-on-surface tracking-widest uppercase">Session Tracker</h2>
+</div>
+<div class="grid grid-cols-2 gap-sm mb-6">
+<div class="p-3 bg-surface-container rounded">
+<span class="text-[10px] text-outline-variant uppercase block mb-1">Session Profit</span>
+<span class="font-data-lg text-secondary text-2xl">+$242.00</span>
+</div>
+<div class="p-3 bg-surface-container rounded">
+<span class="text-[10px] text-outline-variant uppercase block mb-1">Active Time</span>
+<span class="font-data-lg text-on-surface text-2xl">01:14:22</span>
+</div>
+</div>
+<div class="space-y-4 mb-6">
+<div class="space-y-2">
+<div class="flex justify-between text-[10px] uppercase font-bold">
+<span class="text-on-surface">Stop-Loss Limit</span>
+<span class="text-error">-$500.00</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error-container w-[15%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[10px] uppercase font-bold">
+<span class="text-on-surface">Take-Profit Target</span>
+<span class="text-secondary">+$1,200.00</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[22%]"></div>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<button class="w-full py-3 bg-surface-container-highest text-on-surface font-label-sm uppercase tracking-widest rounded border border-outline/10 hover:bg-surface-variant transition-colors">Log Result</button>
+<button class="w-full py-3 text-error/80 hover:text-error text-[10px] uppercase font-bold tracking-widest transition-colors">Force Stop Session</button>
+</div>
+</div>
+<div class="glass-panel p-sm rounded-xl overflow-hidden relative">
+<img alt="Casino Strategy Vibes" class="absolute inset-0 w-full h-full object-cover opacity-10" data-alt="A macro close-up of a high-end physical roulette wheel and golden betting chips, bathed in a sophisticated amber and gold glow. The shot is characterized by shallow depth of field, highlighting the precision engineering of the wheel against a dark, moody luxury background. The cinematic lighting emphasizes textures and the feeling of high-stakes precision gaming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcJgUHJoabNGCKTdTOdcNLCL_895aU6sn-M_YqejRdEq6lMbS7hdVGTl0OqUYMOHqmM1FjhUHGJL9RNzrEfGO5g9UCjbWlctxfzUutSQN1Jim0gio_tVTTeSg4hyj0NkKP-yI8R73uGjIGaomagO0wzkSaMI1U-efUHrDNAUXxA_K1yzTZQ7kvC5I3GW6nFuyvGhLEgXoBFlzDUCI6WyG0HCmTmfuUcVz8qWqWmh24YILWlgACf0CrDZk3-XIiAaWZUoLOlo02y6IJ"/>
+<div class="relative z-10">
+<h4 class="font-label-sm text-primary tracking-widest uppercase mb-1">Recent History</h4>
+<div class="space-y-2 mt-4">
+<div class="flex justify-between items-center py-2 border-b border-white/5">
+<span class="text-[10px] font-mono text-slate-400">KENO: 4-PICK</span>
+<span class="text-[10px] font-mono text-secondary">+$85.00</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-white/5">
+<span class="text-[10px] font-mono text-slate-400">PLINKO: MED</span>
+<span class="text-[10px] font-mono text-error">-$12.00</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-[10px] font-mono text-slate-400">KENO: 4-PICK</span>
+<span class="text-[10px] font-mono text-secondary">+$120.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

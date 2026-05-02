@@ -1,0 +1,483 @@
+<html class="dark"><head>
+<meta charset="utf-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-error-container": "#ffdad6",
+                  "outline": "#9a8f7c",
+                  "error-container": "#93000a",
+                  "surface-tint": "#edc152",
+                  "on-secondary-container": "#00311f",
+                  "on-primary": "#3f2e00",
+                  "on-error": "#690005",
+                  "secondary-fixed-dim": "#4edea3",
+                  "tertiary-fixed": "#ffdf90",
+                  "tertiary-container": "#e1bb51",
+                  "secondary-container": "#00a572",
+                  "surface-container-high": "#272a30",
+                  "error": "#ffb4ab",
+                  "secondary": "#4edea3",
+                  "inverse-on-surface": "#2e3036",
+                  "on-primary-container": "#624a00",
+                  "on-secondary-fixed": "#002113",
+                  "tertiary": "#fed76a",
+                  "primary-fixed-dim": "#edc152",
+                  "on-surface": "#e1e2ea",
+                  "on-primary-fixed": "#251a00",
+                  "surface-dim": "#111319",
+                  "on-surface-variant": "#d1c5b0",
+                  "surface-container": "#1d2025",
+                  "inverse-surface": "#e1e2ea",
+                  "background": "#111319",
+                  "on-secondary": "#003824",
+                  "surface-container-low": "#191c21",
+                  "inverse-primary": "#775a00",
+                  "on-tertiary-fixed": "#241a00",
+                  "primary-container": "#e5b94b",
+                  "tertiary-fixed-dim": "#e9c258",
+                  "secondary-fixed": "#6ffbbe",
+                  "on-tertiary-fixed-variant": "#584400",
+                  "on-secondary-fixed-variant": "#005236",
+                  "on-primary-fixed-variant": "#5a4300",
+                  "surface-container-highest": "#32353b",
+                  "on-tertiary-container": "#604b00",
+                  "surface": "#111319",
+                  "on-background": "#e1e2ea",
+                  "surface-variant": "#32353b",
+                  "primary-fixed": "#ffdf99",
+                  "surface-bright": "#36393f"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.25rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "spacing": {
+                  "sm": "16px",
+                  "md": "24px",
+                  "margin": "32px",
+                  "lg": "40px",
+                  "xs": "8px",
+                  "xl": "64px",
+                  "gutter": "20px",
+                  "base": "4px"
+          },
+          "fontFamily": {
+                  "headline-md": ["Cormorant Garamond"],
+                  "display-lg": ["Cormorant Garamond"],
+                  "data-lg": ["JetBrains Mono"],
+                  "body-md": ["Inter"],
+                  "label-sm": ["Inter"]
+          },
+          "fontSize": {
+                  "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                  "display-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "600"}],
+                  "data-lg": ["32px", {"lineHeight": "1.0", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(29, 32, 37, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(229, 185, 75, 0.1);
+    }
+    .gold-glow {
+      box-shadow: 0 0 20px rgba(229, 185, 75, 0.15);
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl border-b border-amber-500/20 shadow-2xl shadow-amber-500/10 flex justify-between items-center h-16 px-8 w-full max-w-full">
+<div class="flex items-center gap-8">
+<h1 class="text-2xl font-black text-amber-500 tracking-tighter uppercase font-noto-serif">ELITE PRECISION</h1>
+<nav class="hidden md:flex gap-6 items-center h-full pt-1">
+<a class="font-noto-serif text-sm tracking-tight text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Strategy</a>
+<a class="font-noto-serif text-sm tracking-tight text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Calculators</a>
+<a class="font-noto-serif text-sm tracking-tight text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Session Tracker</a>
+<a class="font-noto-serif text-sm tracking-tight text-amber-400 border-b-2 border-amber-500 pb-1" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-amber-500 hover:text-amber-200 transition-colors duration-300 active:scale-95 duration-150">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+<button class="text-amber-500 hover:text-amber-200 transition-colors duration-300 active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-amber-500 hover:text-amber-200 transition-colors duration-300 active:scale-95 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full border border-amber-500/30 overflow-hidden ml-2 bg-surface-container">
+<img alt="User Premium Avatar" class="w-full h-full object-cover" data-alt="A portrait of a sophisticated male financial analyst in a dark navy tailored suit, positioned against a backdrop of glowing digital data interfaces. The lighting is low-key and dramatic, casting a warm amber glow across his features. The image embodies a professional and high-stakes atmosphere, consistent with a luxury casino or financial trading floor aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBblMG7rmJA6RR26h0rv98Hahno9kgQGJZsS-jaXl3cMc8w9m1XDLwtsrQGH6gA7UfYP11taD34tm11njRX7qmZQLPYxosZqNboik2x8rV-gPUvpY0xwjax0OigqnXexy5hd2kRKFNFdmD1z7G1X5--_5Mxh0NbK1S7X0_JW4FyMxe8xFAsVfT43m4nzhJtXDWAb8Erm350sqLVSnrOck6A8OSIhLFtFTDAq91E3UiSpDMvpb8LuoI3jCnvM6zkKoKb_eZrg3ohU0E1"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-screen w-64 border-r border-amber-500/20 bg-slate-950 flex flex-col py-6 space-y-4 z-40 hidden md:flex">
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3 mb-2">
+<div class="p-2 bg-amber-500/10 rounded-lg">
+<span class="material-symbols-outlined text-amber-500">lock</span>
+</div>
+<div>
+<p class="font-noto-serif uppercase tracking-widest text-[10px] text-amber-500">The Vault</p>
+<p class="font-noto-serif uppercase tracking-widest text-[8px] text-slate-500">Elite Tier</p>
+</div>
+</div>
+<button class="w-full py-2 px-4 bg-amber-500 text-slate-950 font-bold text-[10px] uppercase tracking-widest rounded hover:bg-primary-container transition-colors">Upgrade to Pro</button>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">playing_cards</span>
+<span class="font-noto-serif uppercase tracking-widest text-xs">Blackjack</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">person_heart</span>
+<span class="font-noto-serif uppercase tracking-widest text-xs">Baccarat</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">diamond</span>
+<span class="font-noto-serif uppercase tracking-widest text-xs">Roulette</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-noto-serif uppercase tracking-widest text-xs">Craps</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">casino</span>
+<span class="font-noto-serif uppercase tracking-widest text-xs">Pai Gow</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">style</span>
+<span class="font-noto-serif uppercase tracking-widest text-xs">Poker</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">token</span>
+<span class="font-noto-serif uppercase tracking-widest text-xs">Crypto Originals</span>
+</a>
+</nav>
+<div class="px-6 pt-4 border-t border-amber-500/10 space-y-1">
+<a class="flex items-center gap-4 py-2 text-slate-500 hover:text-amber-400 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">help_outline</span>
+<span class="font-noto-serif uppercase tracking-widest text-[10px]">Support</span>
+</a>
+<a class="flex items-center gap-4 py-2 text-slate-500 hover:text-amber-400 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span class="font-noto-serif uppercase tracking-widest text-[10px]">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="md:ml-64 pt-20 px-margin pb-xl min-h-screen">
+<!-- Hero Section: Stats Summary -->
+<header class="mb-lg">
+<div class="flex items-end justify-between mb-sm">
+<div>
+<span class="font-label-sm text-primary uppercase tracking-[0.2em]">Global Intelligence</span>
+<h2 class="font-display-lg text-on-surface mt-base">The Quants Arena</h2>
+</div>
+<div class="hidden lg:flex gap-gutter">
+<div class="text-right">
+<p class="font-label-sm text-outline uppercase">Active Analysts</p>
+<p class="font-data-lg text-on-surface">12,842</p>
+</div>
+<div class="text-right border-l border-outline/20 pl-gutter">
+<p class="font-label-sm text-outline uppercase">Global Edge Avg</p>
+<p class="font-data-lg text-secondary">+1.42%</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Column: Global Meta & Live Edge -->
+<section class="col-span-12 lg:col-span-4 space-y-gutter">
+<div class="glass-card p-sm rounded-lg">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">analytics</span>
+              Global Meta
+            </h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-secondary/10 text-secondary border border-secondary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5 animate-pulse"></span>
+              LIVE DATA
+            </span>
+</div>
+<div class="space-y-sm">
+<!-- Meta Item -->
+<div class="p-sm bg-surface-container-low rounded border-l-4 border-primary gold-glow">
+<div class="flex justify-between items-start mb-xs">
+<div>
+<p class="font-label-sm text-outline uppercase">Highest Player Edge</p>
+<p class="font-headline-md text-primary">Infinite Blackjack</p>
+</div>
+<div class="text-right">
+<p class="font-data-lg text-secondary">0.62%</p>
+<p class="text-[10px] text-outline">Vs House</p>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant italic font-headline-md">"Current shoe penetration at Evolution tables hitting 82% threshold."</p>
+</div>
+<!-- Meta Item -->
+<div class="p-sm bg-surface-container-low rounded border-l-4 border-secondary/40">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-sm text-outline uppercase">Stable Strategy</p>
+<p class="font-headline-md text-on-surface">European Roulette</p>
+</div>
+<div class="text-right">
+<p class="font-data-lg text-on-surface">2.70%</p>
+<p class="text-[10px] text-outline">House Edge</p>
+</div>
+</div>
+</div>
+<!-- Meta Item -->
+<div class="p-sm bg-surface-container-low rounded border-l-4 border-outline/20">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-sm text-outline uppercase">High Volatility</p>
+<p class="font-headline-md text-on-surface">Baccarat Squeeze</p>
+</div>
+<div class="text-right">
+<p class="font-data-lg text-error">1.06%</p>
+<p class="text-[10px] text-outline">Banker Edge</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-card overflow-hidden rounded-lg">
+<div class="p-sm border-b border-outline/10 bg-surface-container-high">
+<h3 class="font-headline-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">rss_feed</span>
+              Pro Feed
+            </h3>
+</div>
+<div class="p-sm space-y-md">
+<!-- Feed Item -->
+<div class="flex gap-sm">
+<div class="flex-shrink-0 w-10 h-10 rounded bg-primary/10 border border-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">school</span>
+</div>
+<div>
+<div class="flex justify-between items-baseline mb-xs">
+<p class="font-label-sm text-primary">@Alpha_Quant</p>
+<span class="text-[10px] text-outline">2m ago</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-snug">Note for high-limit BJ: The dealer in Lounge 4 shows a consistent hole-card tilt. Adjusted strategy efficiency +3.2%.</p>
+</div>
+</div>
+<div class="border-t border-outline/5"></div>
+<!-- Feed Item -->
+<div class="flex gap-sm">
+<div class="flex-shrink-0 w-10 h-10 rounded bg-secondary/10 border border-secondary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">insights</span>
+</div>
+<div>
+<div class="flex justify-between items-baseline mb-xs">
+<p class="font-label-sm text-secondary">@Bernoulli_V</p>
+<span class="text-[10px] text-outline">18m ago</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-snug">Variance analysis on the new 12-deck baccarat machines reveals a non-random distribution in the third deck quarter.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Center & Right: Global Leaderboard -->
+<section class="col-span-12 lg:col-span-8">
+<div class="glass-card rounded-lg overflow-hidden">
+<div class="p-md border-b border-outline/10 flex flex-wrap items-center justify-between gap-md">
+<div>
+<h3 class="font-headline-md text-on-surface">Top Performing Quants</h3>
+<p class="text-xs text-outline mt-1">Ranked by Strategic Precision &amp; Deviation Recovery</p>
+</div>
+<div class="flex items-center bg-background rounded p-1 border border-outline/10">
+<button class="px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest bg-primary text-on-primary rounded shadow-lg">Weekly</button>
+<button class="px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-outline hover:text-on-surface transition-colors">Monthly</button>
+<button class="px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-outline hover:text-on-surface transition-colors">All-Time</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50 text-[10px] font-bold text-outline uppercase tracking-widest">
+<th class="px-md py-sm">Rank</th>
+<th class="px-md py-sm">Analyst Identity</th>
+<th class="px-md py-sm">Strategy Accuracy</th>
+<th class="px-md py-sm">Efficiency Rating</th>
+<th class="px-md py-sm text-right">Verification</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline/5">
+<!-- Rank 1 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-md py-md">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center font-data-lg text-primary text-sm border border-primary/30">1</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded bg-surface-container border border-outline/20 overflow-hidden">
+<img alt="Quant Identity 1" class="w-full h-full object-cover" data-alt="A close-up portrait of a professional poker player with a focused expression, wearing a dark hoodie and high-end noise-canceling headphones. The scene is illuminated by the cool, artificial blue glow of multiple monitors displaying complex probability charts. The aesthetic is ultra-modern and clinical, emphasizing the mathematical rigor of high-stakes gaming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz0uAtHC-5utxCzSP1ZulgsR1B2aGPxSeyefGpwwZPAqk65WbbuLNNZlg1UpO1r_DYynFv4bklUfsF24iKV_zVUN1aS2urar3A9BZ34qmV4e03lnt_1Q5ww0IFaNeZWFiQ2jZquuIE2euVI3bIFD41gmjTYP4zVCvT1zv_JQL9mavk9WNzt46vpVyZmrXfBg-Udr3ZuHgFmROeQ1qbAtooiXM2FLSLmb6bvTqZp_WxSf7Z4yXMkLZC5B6Yi6Fvx4bBe7S1g67gZDQi"/>
+</div>
+<div>
+<p class="font-headline-md text-on-surface text-lg">Cipher_Zero</p>
+<p class="text-[10px] text-secondary uppercase tracking-tighter">Diamond Tier Analyst</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<span class="font-data-lg text-2xl text-on-surface">99.8</span>
+<span class="text-outline text-xs">%</span>
+</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<span class="font-data-lg text-2xl text-secondary">9.4</span>
+<div class="flex flex-col">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+<span class="text-[8px] text-outline">PRECISE</span>
+</div>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</td>
+</tr>
+<!-- Rank 2 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-md py-md">
+<div class="w-8 h-8 rounded-full bg-outline/10 flex items-center justify-center font-data-lg text-on-surface text-sm border border-outline/20">2</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded bg-surface-container border border-outline/20 overflow-hidden">
+<img alt="Quant Identity 2" class="w-full h-full object-cover" data-alt="Portrait of a middle-aged professional gambler with a refined, stoic appearance, seen through a semi-transparent glass partition reflecting neon casino lights. He is wearing a charcoal suit, looking intensely at a tablet. The color palette is dominated by deep navy and sharp gold highlights, reflecting an elite, high-limit lounge environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtI4qCQdayLKoiRu9qgxyff7RY4_GbidZ8ZFfrZFbxpaOvKlbrELDcor1Y2R74p3KSbe8uJ2x-1IbEo9vq4Lf_-Vw0u6f3mCU1DbRumgfaa--Rb6fG8Z3tQ8U6fUrREkHm_NXDov2YwIPNH7NaT8CNBfJMy0rnwUBc9I8spQjkuuD57LaP9WmyEaPtMKJgP07pFEqBxNEknFODflewwbuK9xbWm1qdgFYCL3t3IO1dnYFvX0aj6Ie2uf1BFGbET0yEd2uf2wtBdaCo"/>
+</div>
+<div>
+<p class="font-headline-md text-on-surface text-lg">Oracle_Alpha</p>
+<p class="text-[10px] text-outline uppercase tracking-tighter">Pro Strategist</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<span class="font-data-lg text-2xl text-on-surface">98.2</span>
+<span class="text-outline text-xs">%</span>
+</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<span class="font-data-lg text-2xl text-secondary">8.9</span>
+<div class="flex flex-col">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+<span class="text-[8px] text-outline">STABLE</span>
+</div>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</td>
+</tr>
+<!-- Rank 3 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-md py-md">
+<div class="w-8 h-8 rounded-full bg-outline/10 flex items-center justify-center font-data-lg text-on-surface text-sm border border-outline/20">3</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded bg-surface-container border border-outline/20 overflow-hidden">
+<img alt="Quant Identity 3" class="w-full h-full object-cover" data-alt="A portrait of a young, confident female data scientist in a sleek, minimalist tech office. She is surrounded by holographic displays showing complex game trees and statistical distributions. The room is dark, with intense gold lighting tracing the edges of the furniture. The mood is one of calm, calculated authority, characteristic of a high-performance analytical engine." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4EhC54_jpFenUGzNUoDYQS-_eXsbQdr88FwBunp54q1AWClSlzV8v-ysY3bbaaftkNXcEgdnJ33MgkpG9GSSvFVz8D38OZfYi5ca9iqQOsEK-JAgDJ0HeH_Do6frQ8eHqx24mYVvMBZKnF2oV8gtoWdtftAZXhG9v0hdatINK42AUGdEzXgzO-8sFDzdnnBhGwVcKFpIz-opvVN3_drRUBr5UUzp7a7bZoFr4R2PL0v1ZBJFs8bO8Jh03oiKqcYT0Ar2WGWOn3_HP"/>
+</div>
+<div>
+<p class="font-headline-md text-on-surface text-lg">Risk_Manager_V</p>
+<p class="text-[10px] text-outline uppercase tracking-tighter">Efficiency Expert</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<span class="font-data-lg text-2xl text-on-surface">97.5</span>
+<span class="text-outline text-xs">%</span>
+</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center gap-xs">
+<span class="font-data-lg text-2xl text-on-surface">8.5</span>
+<div class="flex flex-col">
+<span class="material-symbols-outlined text-outline text-sm">trending_flat</span>
+<span class="text-[8px] text-outline">NEUTRAL</span>
+</div>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<span class="material-symbols-outlined text-outline">verified_user</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-md bg-surface-container-high/30 border-t border-outline/5 text-center">
+<button class="font-label-sm text-primary uppercase tracking-[0.2em] hover:text-on-primary-container transition-colors">View All Top 500 Quants</button>
+</div>
+</div>
+<!-- Social Activity Grid (Premium Experts) -->
+<div class="mt-gutter grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="glass-card p-sm rounded-lg flex items-center gap-md">
+<div class="flex-1">
+<p class="font-label-sm text-outline uppercase">Recent Mastery</p>
+<p class="text-sm font-headline-md mt-1">@Cipher_Zero achieved <span class="text-secondary">99.9% Perfect Session</span> in Live Blackjack (Evolution Table #2)</p>
+</div>
+<span class="material-symbols-outlined text-primary">award_star</span>
+</div>
+<div class="glass-card p-sm rounded-lg flex items-center gap-md">
+<div class="flex-1">
+<p class="font-label-sm text-outline uppercase">Efficiency Milestone</p>
+<p class="text-sm font-headline-md mt-1">Global average efficiency for <span class="text-primary">Baccarat</span> increased by 0.4% today.</p>
+</div>
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-slate-950/90 backdrop-blur-xl border-t border-amber-500/10 flex justify-around items-center h-16 z-50">
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">playing_cards</span>
+<span class="text-[8px] uppercase tracking-widest font-noto-serif">Games</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-amber-500">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="text-[8px] uppercase tracking-widest font-noto-serif">Analytics</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-[8px] uppercase tracking-widest font-noto-serif">Wallet</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[8px] uppercase tracking-widest font-noto-serif">Settings</span>
+</button>
+</nav>
+</body></html>

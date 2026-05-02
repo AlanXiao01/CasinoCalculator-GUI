@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111319;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4e4636;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#ffdad6",
+                        "outline": "#9a8f7c",
+                        "error-container": "#93000a",
+                        "surface-tint": "#edc152",
+                        "on-secondary-container": "#00311f",
+                        "on-primary": "#3f2e00",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#4edea3",
+                        "tertiary-fixed": "#ffdf90",
+                        "tertiary-container": "#e1bb51",
+                        "secondary-container": "#00a572",
+                        "surface-container-high": "#272a30",
+                        "error": "#ffb4ab",
+                        "secondary": "#4edea3",
+                        "inverse-on-surface": "#2e3036",
+                        "on-primary-container": "#624a00",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary": "#fed76a",
+                        "primary-fixed-dim": "#edc152",
+                        "on-surface": "#e1e2ea",
+                        "on-surface-variant": "#d1c5b0",
+                        "surface-container": "#1d2025",
+                        "inverse-surface": "#e1e2ea",
+                        "background": "#111319",
+                        "on-secondary": "#003824",
+                        "surface-container-low": "#191c21",
+                        "inverse-primary": "#775a00",
+                        "on-tertiary-fixed": "#241a00",
+                        "primary-container": "#e5b94b",
+                        "tertiary-fixed-dim": "#e9c258",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary-fixed-variant": "#5a4300",
+                        "surface-container-highest": "#32353b",
+                        "on-tertiary-container": "#604b00",
+                        "surface": "#111319",
+                        "on-background": "#e1e2ea",
+                        "surface-variant": "#32353b",
+                        "primary-fixed": "#ffdf99",
+                        "surface-bright": "#36393f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "16px",
+                        "md": "24px",
+                        "margin": "32px",
+                        "lg": "40px",
+                        "xs": "8px",
+                        "xl": "64px",
+                        "gutter": "20px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Cormorant Garamond"],
+                        "display-lg": ["Cormorant Garamond"],
+                        "data-lg": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "fontWeight": "600"}],
+                        "data-lg": ["32px", {"lineHeight": "1.0", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl border-b border-amber-500/20 shadow-2xl shadow-amber-500/10 h-16 flex justify-between items-center px-8">
+<div class="text-2xl font-black text-amber-500 tracking-tighter uppercase">ELITE PRECISION</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="font-noto-serif text-sm tracking-tight text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Strategy</a>
+<a class="font-noto-serif text-sm tracking-tight text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Calculators</a>
+<a class="font-noto-serif text-sm tracking-tight text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Session Tracker</a>
+<a class="font-noto-serif text-sm tracking-tight text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Analytics</a>
+</nav>
+<div class="flex items-center space-x-6">
+<button class="text-amber-500 hover:text-amber-200 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</button>
+<button class="text-amber-400 border-b-2 border-amber-500 pb-1 hover:text-amber-200 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="text-amber-500 hover:text-amber-200 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<img alt="User Premium Avatar" class="w-8 h-8 rounded-full border border-amber-500/30" data-alt="A sophisticated close-up portrait of a high-end digital user avatar, featuring subtle golden lighting highlights on a polished, minimalist character design. The aesthetic is clean and professional, using a palette of deep slates and luminous gold to signify a premium, elite status within a luxury analytical platform. The background is softly blurred with glassmorphic depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq14QQHNsFWGEAcKWkUfQruJeUegDK-zsrMHJ_biKyNeKd9sOTFt4pBeqmIWW3f4NEGrNgkDnR7MCUPxqC-fFRN_uxDNkz-SRvrZHje5VBr60xQVxh2APvgo1sCgv_EAy4_NhvoHV9DMAfVpjul9ZZxaD9xBUyUXMWxCUixRRrxKcVmP6p8angyVks0a-ZALRKxJNhmVNxGNMuEP3x5RJ08iP9cPFehqx8Zb8NbPV1bNxpq8W8kcho24Pdafq-GS3jkyITfqxOfDBI"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-screen w-64 border-r border-amber-500/20 bg-slate-950 flex flex-col py-6 space-y-4">
+<div class="px-6 mb-4">
+<div class="text-amber-500 font-bold uppercase tracking-widest text-xs font-noto-serif">The Vault</div>
+<div class="text-slate-500 text-[10px] uppercase tracking-[0.2em]">Elite Tier</div>
+</div>
+<nav class="flex-1">
+<ul class="space-y-1">
+<li><a class="flex items-center px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-noto-serif uppercase tracking-widest text-xs" href="#"><span class="material-symbols-outlined mr-3 text-sm" data-icon="spades">playing_cards</span> Blackjack</a></li>
+<li><a class="flex items-center px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-noto-serif uppercase tracking-widest text-xs" href="#"><span class="material-symbols-outlined mr-3 text-sm" data-icon="hearts">person_heart</span> Baccarat</a></li>
+<li><a class="flex items-center px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-noto-serif uppercase tracking-widest text-xs" href="#"><span class="material-symbols-outlined mr-3 text-sm" data-icon="diamond">diamond</span> Roulette</a></li>
+<li><a class="flex items-center px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-noto-serif uppercase tracking-widest text-xs" href="#"><span class="material-symbols-outlined mr-3 text-sm" data-icon="casino">casino</span> Craps</a></li>
+<li><a class="flex items-center px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-noto-serif uppercase tracking-widest text-xs" href="#"><span class="material-symbols-outlined mr-3 text-sm" data-icon="style">style</span> Pai Gow</a></li>
+<li><a class="flex items-center px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-noto-serif uppercase tracking-widest text-xs" href="#"><span class="material-symbols-outlined mr-3 text-sm" data-icon="token">token</span> Poker</a></li>
+<li><a class="flex items-center px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-noto-serif uppercase tracking-widest text-xs" href="#"><span class="material-symbols-outlined mr-3 text-sm" data-icon="token">token</span> Crypto Originals</a></li>
+</ul>
+</nav>
+<div class="px-6 py-4 border-t border-amber-500/10">
+<button class="w-full py-2 bg-amber-500/10 text-amber-500 border border-amber-500/30 text-[10px] font-bold uppercase tracking-widest rounded hover:bg-amber-500 hover:text-slate-950 transition-all">Upgrade to Pro</button>
+</div>
+<ul class="pb-24">
+<li><a class="flex items-center px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-noto-serif uppercase tracking-widest text-xs" href="#"><span class="material-symbols-outlined mr-3 text-sm" data-icon="help_outline">help_outline</span> Support</a></li>
+<li><a class="flex items-center px-6 py-3 text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-noto-serif uppercase tracking-widest text-xs" href="#"><span class="material-symbols-outlined mr-3 text-sm" data-icon="logout">logout</span> Sign Out</a></li>
+</ul>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 pt-24 px-margin pb-xl max-w-7xl mx-auto">
+<header class="mb-lg">
+<h1 class="font-display-lg text-display-lg text-primary mb-xs">Command Center</h1>
+<p class="font-body-md text-on-surface-variant max-w-2xl">Manage your elite analytical integrations, security protocols, and automated bankroll governance.</p>
+</header>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Bento Column 1: Core Profile & Subscription -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<!-- Pro Subscription Card -->
+<section class="bg-surface-container border-l-4 border-primary p-md rounded-lg shadow-xl shadow-black/40 relative overflow-hidden group">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-all"></div>
+<h2 class="font-headline-md text-headline-md text-primary mb-sm">Pro Subscription</h2>
+<div class="flex items-end gap-xs mb-md">
+<span class="font-data-lg text-data-lg text-white">$249.00</span>
+<span class="text-outline font-label-sm mb-base">/ ANNUAL</span>
+</div>
+<div class="space-y-xs mb-md">
+<div class="flex items-center text-label-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary mr-2 text-[18px]" data-icon="check_circle">check_circle</span>
+                            Real-time Probability Sync
+                        </div>
+<div class="flex items-center text-label-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary mr-2 text-[18px]" data-icon="check_circle">check_circle</span>
+                            Advanced API Log Access
+                        </div>
+</div>
+<button class="w-full py-3 bg-gradient-to-r from-primary-container to-tertiary text-on-primary font-bold text-label-sm uppercase tracking-widest rounded shadow-lg shadow-primary/20 hover:brightness-110 transition-all">
+                        Manage Portal
+                    </button>
+</section>
+<!-- Profile Summary -->
+<section class="bg-surface-container border border-outline-variant p-md rounded-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Identity Details</h3>
+<div class="space-y-md">
+<div class="flex flex-col gap-base">
+<label class="text-outline font-label-sm uppercase tracking-widest">Username</label>
+<input class="bg-surface-dim border border-outline-variant text-on-surface p-sm font-data-lg text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="text" value="QUANTUM_STRATEGIST"/>
+</div>
+<div class="flex flex-col gap-base">
+<label class="text-outline font-label-sm uppercase tracking-widest">Encrypted Email</label>
+<input class="bg-surface-dim border border-outline-variant text-on-surface p-sm font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="email" value="p****@elite-precision.io"/>
+</div>
+<button class="text-primary font-label-sm uppercase tracking-[0.2em] flex items-center hover:text-tertiary transition-colors">
+                            Update Profile <span class="material-symbols-outlined ml-2 text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Bento Column 2: API Sync & Thresholds -->
+<div class="col-span-12 lg:col-span-8 space-y-gutter">
+<!-- Casino API Sync (Glassmorphism) -->
+<section class="bg-slate-900/40 backdrop-blur-md border border-white/5 p-md rounded-lg shadow-inner relative">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-base flex items-center gap-sm">
+<span class="material-symbols-outlined text-amber-500" data-icon="api">api</span>
+                                Casino API Sync
+                            </h2>
+<p class="text-on-surface-variant text-label-sm uppercase tracking-widest">Automated Session Logging</p>
+</div>
+<span class="bg-secondary/10 text-secondary border border-secondary/20 px-sm py-xs text-[10px] font-bold rounded-full">ACTIVE LINK</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="bg-surface-container-low border border-outline-variant/30 p-sm rounded flex items-center gap-md">
+<div class="w-12 h-12 bg-slate-950 rounded flex items-center justify-center border border-amber-500/20">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance">account_balance</span>
+</div>
+<div class="flex-1">
+<p class="text-on-surface font-label-sm">The Sovereign Grand</p>
+<p class="text-outline text-[10px]">Connected via OAuth 2.0</p>
+</div>
+<div class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#4edea3]"></div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/30 p-sm rounded flex items-center gap-md opacity-50 grayscale">
+<div class="w-12 h-12 bg-slate-950 rounded flex items-center justify-center border border-outline-variant/20">
+<span class="material-symbols-outlined text-outline" data-icon="casino">casino</span>
+</div>
+<div class="flex-1">
+<p class="text-on-surface font-label-sm">Apex High Roller</p>
+<p class="text-outline text-[10px]">Connection Pending</p>
+</div>
+<button class="text-primary text-[10px] font-bold uppercase">Connect</button>
+</div>
+</div>
+<div class="mt-md flex justify-end gap-sm">
+<button class="px-md py-sm border border-outline-variant text-outline font-label-sm uppercase hover:bg-white/5 transition-all">Configure Handlers</button>
+<button class="px-md py-sm bg-primary text-on-primary font-label-sm uppercase font-bold hover:brightness-110 transition-all">Add New Integration</button>
+</div>
+</section>
+<!-- Alert Thresholds (Visual Sliders) -->
+<section class="bg-surface-container-high p-md rounded-lg border border-outline-variant/50">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-error" data-icon="notifications_active">notifications_active</span>
+                        Bankroll Alert Thresholds
+                    </h2>
+<div class="space-y-xl">
+<!-- Threshold 1 -->
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<span class="text-on-surface font-label-sm uppercase tracking-[0.15em]">Daily Stop-Loss Trigger</span>
+<span class="font-data-lg text-headline-md text-error">-$1,200</span>
+</div>
+<div class="h-2 w-full bg-surface-dim rounded-full overflow-hidden flex">
+<div class="h-full bg-gradient-to-r from-error/40 to-error w-3/4 shadow-[0_0_15px_rgba(255,180,171,0.3)]"></div>
+</div>
+<p class="text-outline text-[10px] italic">Notification + Automated API Session Lock will engage at this limit.</p>
+</div>
+<!-- Threshold 2 -->
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<span class="text-on-surface font-label-sm uppercase tracking-[0.15em]">Profit Locking Goal</span>
+<span class="font-data-lg text-headline-md text-secondary">+$2,500</span>
+</div>
+<div class="h-2 w-full bg-surface-dim rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-1/2 shadow-[0_0_15px_rgba(78,222,163,0.3)]"></div>
+</div>
+<p class="text-outline text-[10px] italic">Pro-tier: Automated withdrawal request triggered on achievement.</p>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Security Vault -->
+<section class="bg-surface-container-lowest border border-amber-500/10 p-md rounded-lg flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="shield_lock">shield_lock</span>
+                                Security Vault
+                            </h3>
+<p class="text-outline text-label-sm mb-md">Manage 2FA and cryptographic access keys.</p>
+<div class="flex items-center justify-between p-sm bg-surface-dim border border-outline-variant/20 rounded mb-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="toggle_on">toggle_on</span>
+<span class="font-label-sm text-on-surface">Authenticator App</span>
+</div>
+<span class="text-outline text-[10px]">ACTIVE</span>
+</div>
+</div>
+<button class="w-full py-2 border border-primary/40 text-primary font-label-sm uppercase tracking-widest hover:bg-primary/5 transition-all mt-md">Generate Backup Keys</button>
+</section>
+<!-- Session Preferences -->
+<section class="bg-surface-container-lowest border border-outline-variant/10 p-md rounded-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline" data-icon="analytics">analytics</span>
+                            Session Precision
+                        </h3>
+<p class="text-outline text-label-sm mb-md">Configure data capture granularity.</p>
+<div class="space-y-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant text-label-sm">Track Every Hand</span>
+<div class="w-10 h-5 bg-secondary rounded-full relative flex items-center px-1">
+<div class="w-3 h-3 bg-white rounded-full ml-auto"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant text-label-sm">Cloud Log Syncing</span>
+<div class="w-10 h-5 bg-secondary rounded-full relative flex items-center px-1">
+<div class="w-3 h-3 bg-white rounded-full ml-auto"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant text-label-sm">Anonymous Mode</span>
+<div class="w-10 h-5 bg-surface-container-highest rounded-full relative flex items-center px-1">
+<div class="w-3 h-3 bg-outline rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Notification (Contextual) -->
+<div class="fixed bottom-8 right-8 z-50">
+<div class="bg-slate-900 border-l-4 border-amber-500 p-sm shadow-2xl flex items-center gap-md backdrop-blur-xl animate-pulse">
+<span class="material-symbols-outlined text-amber-500" data-icon="info">info</span>
+<div>
+<p class="text-on-surface font-label-sm font-bold">API STATUS: STABLE</p>
+<p class="text-outline text-[10px]">Ping: 24ms | Last sync 2m ago</p>
+</div>
+<button class="text-outline hover:text-white ml-md">
+<span class="material-symbols-outlined text-sm" data-icon="close">close</span>
+</button>
+</div>
+</div>
+</body></html>

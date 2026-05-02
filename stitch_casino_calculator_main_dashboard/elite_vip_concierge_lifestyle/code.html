@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Casino Calculator - VIP Concierge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#ffdf90",
+                      "surface-bright": "#36393f",
+                      "error-container": "#93000a",
+                      "surface-variant": "#32353b",
+                      "primary": "#ffd675",
+                      "surface-container-low": "#191c21",
+                      "on-secondary-fixed": "#002113",
+                      "inverse-primary": "#775a00",
+                      "on-tertiary": "#3d2e00",
+                      "on-primary-fixed": "#251a00",
+                      "inverse-surface": "#e1e2ea",
+                      "surface-container-lowest": "#0b0e13",
+                      "secondary-container": "#00a572",
+                      "background": "#111319",
+                      "error": "#ffb4ab",
+                      "tertiary-container": "#e1bb51",
+                      "secondary": "#4edea3",
+                      "surface-dim": "#111319",
+                      "outline-variant": "#4e4636",
+                      "surface": "#111319",
+                      "on-primary": "#3f2e00",
+                      "on-surface-variant": "#d1c5b0",
+                      "on-background": "#e1e2ea",
+                      "tertiary-fixed-dim": "#e9c258",
+                      "outline": "#9a8f7c",
+                      "primary-fixed-dim": "#edc152",
+                      "on-tertiary-container": "#604b00",
+                      "on-primary-fixed-variant": "#5a4300",
+                      "primary-fixed": "#ffdf99",
+                      "on-secondary": "#003824",
+                      "on-primary-container": "#624a00",
+                      "on-error-container": "#ffdad6",
+                      "primary-container": "#e5b94b",
+                      "surface-container": "#1d2025",
+                      "secondary-fixed": "#6ffbbe",
+                      "inverse-on-surface": "#2e3036",
+                      "surface-tint": "#edc152",
+                      "on-surface": "#e1e2ea",
+                      "on-tertiary-fixed": "#241a00",
+                      "on-error": "#690005",
+                      "on-tertiary-fixed-variant": "#584400",
+                      "on-secondary-container": "#00311f",
+                      "tertiary": "#fed76a",
+                      "surface-container-highest": "#32353b",
+                      "surface-container-high": "#272a30",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-secondary-fixed-variant": "#005236"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "gutter": "20px",
+                      "xl": "64px",
+                      "sm": "16px",
+                      "margin": "32px",
+                      "xs": "8px",
+                      "md": "24px",
+                      "lg": "40px"
+              },
+              "fontFamily": {
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Cormorant Garamond"
+                      ],
+                      "display-lg": [
+                              "Cormorant Garamond"
+                      ],
+                      "data-lg": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Web) -->
+<nav class="hidden md:flex fixed left-0 top-16 flex-col h-[calc(100vh-64px)] py-6 bg-[#12161e] text-amber-500 font-serif uppercase text-xs tracking-widest h-screen w-64 border-r border-amber-500/10 shadow-[4px_0_24px_rgba(0,0,0,0.5)] transition-all duration-300 ease-out z-40">
+<div class="px-6 mb-8 flex flex-col items-center justify-center">
+<div class="w-20 h-20 rounded-full border-2 border-primary-container p-1 mb-4">
+<img alt="Elite Member Avatar" class="w-full h-full rounded-full object-cover" data-alt="A striking portrait of an elite casino patron, sharply dressed in a bespoke dark suit, against a moody, deep charcoal background. The lighting is dramatic, with subtle gold accents reflecting off their watch, embodying the high-limit luxury aesthetic of the Casino Calculator app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl4YVnqbpi5Fd5Z3xrabCn3ckwWp7zjZ7MQodFDCDq6AXwJyaEwsd7Q-Sd5nnmiNy1nS3bDSJS-gENEZwVsgull_0JSZchJi-taEoty3md-MrCBUciWoh2DiDUJenyGZPGvHo3jf_KqfOMoFXtUoiOf42A_pVY_w3G6JQ7XzTYhk32ZMn6iOjqA1SLtBj8rZkUMap7jhPSXarb_PsNxdYYL6y1Ax5JDNoWI918h2L-PWIztL9u50JUqsshJMNsmJNI4x5c1IW0ZyaV"/>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary tracking-tight">The Arena</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-2">High Stakes Analysis</p>
+</div>
+<ul class="flex-1 px-4 space-y-2">
+<li>
+<a class="flex items-center space-x-4 px-4 py-3 rounded-DEFAULT text-slate-400 opacity-80 hover:bg-amber-500/5 hover:text-amber-400 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="playing_cards">playing_cards</span>
+<span>Blackjack</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-4 px-4 py-3 rounded-DEFAULT text-slate-400 opacity-80 hover:bg-amber-500/5 hover:text-amber-400 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="casino">casino</span>
+<span>Roulette</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-4 px-4 py-3 rounded-DEFAULT text-slate-400 opacity-80 hover:bg-amber-500/5 hover:text-amber-400 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span>Poker</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-4 px-4 py-3 rounded-DEFAULT text-slate-400 opacity-80 hover:bg-amber-500/5 hover:text-amber-400 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Baccarat</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-4 px-4 py-3 rounded-DEFAULT text-slate-400 opacity-80 hover:bg-amber-500/5 hover:text-amber-400 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="slot_machine">casino</span>
+<span>Slots</span>
+</a>
+</li>
+</ul>
+<div class="px-4 mt-auto space-y-2">
+<a class="flex items-center space-x-4 px-4 py-3 rounded-DEFAULT text-slate-400 opacity-80 hover:bg-amber-500/5 hover:text-amber-400 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center space-x-4 px-4 py-3 rounded-DEFAULT text-slate-400 opacity-80 hover:bg-amber-500/5 hover:text-amber-400 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span>Live Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-64 relative">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-8 py-4 h-16 bg-[#0a0d12]/95 backdrop-blur-md text-amber-500 font-serif text-sm tracking-wide docked full-width top-0 border-b border-amber-500/20 shadow-2xl shadow-black/50 z-50 sticky">
+<div class="text-2xl font-bold tracking-tighter text-amber-500 font-serif">
+                Casino Calculator
+            </div>
+<nav class="hidden lg:flex space-x-8">
+<a class="text-slate-500 hover:text-amber-300 transition-colors duration-200 active:scale-95 transition-transform" href="#">Strategy</a>
+<a class="text-slate-500 hover:text-amber-300 transition-colors duration-200 active:scale-95 transition-transform" href="#">Calculators</a>
+<a class="text-slate-500 hover:text-amber-300 transition-colors duration-200 active:scale-95 transition-transform" href="#">Session Tracker</a>
+<a class="text-slate-500 hover:text-amber-300 transition-colors duration-200 active:scale-95 transition-transform" href="#">Analytics</a>
+</nav>
+<div class="flex items-center space-x-4">
+<button class="text-slate-500 hover:text-amber-300 transition-colors duration-200 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+<button class="text-slate-500 hover:text-amber-300 transition-colors duration-200 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-margin overflow-y-auto">
+<!-- VIP Header -->
+<div class="mb-lg">
+<h1 class="font-display-lg text-display-lg text-primary mb-xs">VIP Concierge</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Elite services and exclusive access curated for our distinguished members. Your dedicated host is available 24/7 to fulfill any request with absolute discretion.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md auto-rows-min">
+<!-- 1. Dedicated Host (Featured Card) -->
+<div class="col-span-1 md:col-span-12 lg:col-span-8 bg-surface-container rounded-xl border border-outline-variant/30 p-lg relative overflow-hidden flex flex-col md:flex-row items-center gap-lg">
+<!-- Glassmorphic Overlay -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/5 to-transparent pointer-events-none"></div>
+<div class="flex-shrink-0 relative z-10">
+<div class="w-32 h-32 rounded-full border-2 border-primary-container p-1 shadow-[0_0_20px_rgba(229,185,75,0.3)]">
+<img alt="Dedicated Host" class="w-full h-full rounded-full object-cover grayscale opacity-90 hover:grayscale-0 transition-all duration-500" data-alt="A professional and discreet VIP casino host in a sophisticated dark suit, exuding calm authority. The background is a luxurious, blurred high-limit lounge with deep navy tones and soft gold lighting, matching the Casino Calculator elite aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtG91DF1x6IPKc2XHJkxUPzMcp3VMk1pMAkD6GoTfkuwekBEvNSVgsixrfDKr0tt1QftSyz3Xn73kTG3EjOUtRimJq4P5ls26wzlvGC1R0w_scS3eLiVu9bNqBOJNzt1ovweie9DdH9W3qcw68mNQ3EqIIMFFLaMyZjJb3BOp67H_FRc1RPcZ3qPjLdQOHznaXd-xZeLmUnIxNqSv8My74IPiGf3Kewml0worjRKBJuSnveFAzJ4sGtdQIKaDXfA1WsREdCVmigLBO"/>
+</div>
+</div>
+<div class="flex-1 relative z-10 text-center md:text-left">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-xs block">Your Dedicated Host</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Eleanor Vance</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Direct access for table reservations, limit increases, and bespoke experiences.</p>
+<div class="flex flex-wrap gap-sm justify-center md:justify-start">
+<button class="bg-gradient-to-r from-primary-container to-[#ffd76a] text-on-primary font-label-sm text-label-sm px-6 py-3 rounded-DEFAULT hover:shadow-[0_0_15px_rgba(229,185,75,0.4)] transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="call">call</span>
+                                Connect Now
+                            </button>
+<button class="bg-transparent border border-primary-container text-primary-container font-label-sm text-label-sm px-6 py-3 rounded-DEFAULT hover:bg-primary-container/10 transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="mail">mail</span>
+                                Send Message
+                            </button>
+</div>
+</div>
+</div>
+<!-- 5. Credit Line Management -->
+<div class="col-span-1 md:col-span-6 lg:col-span-4 bg-surface-container rounded-xl border border-outline-variant/30 p-sm relative group">
+<div class="absolute inset-y-0 left-0 w-1 bg-secondary-container rounded-l-xl opacity-80 group-hover:shadow-[0_0_15px_rgba(0,165,114,0.5)] transition-shadow"></div>
+<div class="pl-4 h-full flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Available Credit</span>
+<span class="material-symbols-outlined text-secondary-container" data-icon="account_balance">account_balance</span>
+</div>
+<div class="font-data-lg text-data-lg text-on-surface mb-1">$250,000</div>
+<div class="font-label-sm text-label-sm text-secondary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+                                Approved for Increase
+                            </div>
+</div>
+<button class="w-full mt-md bg-transparent border border-outline-variant text-on-surface font-label-sm text-label-sm px-4 py-2 rounded-DEFAULT hover:border-primary-container hover:text-primary-container transition-colors">Manage Markers</button>
+</div>
+</div>
+<!-- 2. Hotel & Suite Bookings -->
+<div class="col-span-1 md:col-span-6 bg-[#12161e] rounded-xl border border-outline-variant/30 overflow-hidden relative group h-64">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent z-10"></div>
+<img alt="Luxury Suite" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700" data-alt="A lavish, modern penthouse suite with panoramic night views of a glowing city skyline. The interior is decorated in deep charcoal, rich navy, and striking gold accents, reflecting the high-end, minimalist aesthetic of the Casino Calculator app's VIP experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGHnKbGCdmPURQ2XJEJCZ2Ut07yZqlbCVnq6Ih6J5LRPZoP_FvPleFzuhTCTQyYEq9UQJ9TJNHlOVLm04CsTBuDxSTy_Cgp-ME4yc_TO6wcLSNLXd7eY1vyIDPekD6zEN-VoqtbeTVYAirSy3LbMuSrBl0oveutcNui-3AJmrHCT_6WRBOrSCOVIkhLcSdQ00BbWE6sXn_2Aphe4f6DWBhh36unix-7lEJ5h_kCrKbipkeJDR_povPJAwIPuSQYF51cIYadWqGErym"/>
+<div class="absolute inset-0 z-20 p-sm flex flex-col justify-end">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="hotel">hotel</span>
+<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-widest">Accommodations</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Aria Sky Suites</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 text-sm">Complimentary upgrade available for next visit.</p>
+<button class="self-start bg-transparent border border-primary-container text-primary-container font-label-sm text-label-sm px-4 py-2 rounded-DEFAULT hover:bg-primary-container/10 transition-colors">Book Stay</button>
+</div>
+</div>
+<!-- 1. Request Transport -->
+<div class="col-span-1 md:col-span-6 lg:col-span-3 bg-surface-container rounded-xl border border-outline-variant/30 p-sm flex flex-col justify-between hover:border-primary-container/50 transition-colors group">
+<div>
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center mb-sm group-hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container transition-colors" data-icon="flight">flight</span>
+</div>
+<h3 class="font-headline-md text-[20px] text-on-surface mb-2 leading-tight">Private Transport</h3>
+<p class="font-body-md text-label-sm text-on-surface-variant mb-4">Jet charters and black car service.</p>
+</div>
+<button class="w-full bg-surface-variant text-on-surface font-label-sm text-label-sm px-4 py-2 rounded-DEFAULT hover:bg-surface-bright transition-colors flex justify-center items-center gap-2">
+                        Request
+                        <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- 4. Event Access -->
+<div class="col-span-1 md:col-span-6 lg:col-span-3 bg-surface-container rounded-xl border border-outline-variant/30 p-sm flex flex-col justify-between hover:border-primary-container/50 transition-colors group">
+<div>
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center mb-sm group-hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container transition-colors" data-icon="local_activity">local_activity</span>
+</div>
+<h3 class="font-headline-md text-[20px] text-on-surface mb-2 leading-tight">Exclusive Events</h3>
+<p class="font-body-md text-label-sm text-on-surface-variant mb-4">Private tournaments &amp; VIP box access.</p>
+</div>
+<button class="w-full bg-surface-variant text-on-surface font-label-sm text-label-sm px-4 py-2 rounded-DEFAULT hover:bg-surface-bright transition-colors flex justify-center items-center gap-2">
+                        View Calendar
+                        <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

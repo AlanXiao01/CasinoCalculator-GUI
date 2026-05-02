@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quant Team Syndicate</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#e1e2ea",
+                    "surface-tint": "#edc152",
+                    "primary-fixed-dim": "#edc152",
+                    "on-primary-fixed": "#251a00",
+                    "on-primary-fixed-variant": "#5a4300",
+                    "error-container": "#93000a",
+                    "surface-dim": "#111319",
+                    "surface-container-high": "#272a30",
+                    "on-surface": "#e1e2ea",
+                    "inverse-primary": "#775a00",
+                    "primary-fixed": "#ffdf99",
+                    "on-tertiary-fixed": "#241a00",
+                    "surface-bright": "#36393f",
+                    "outline-variant": "#4e4636",
+                    "on-tertiary-fixed-variant": "#584400",
+                    "background": "#111319",
+                    "outline": "#9a8f7c",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary": "#fed76a",
+                    "error": "#ffb4ab",
+                    "surface-container-lowest": "#0b0e13",
+                    "inverse-on-surface": "#2e3036",
+                    "surface-variant": "#32353b",
+                    "secondary": "#4edea3",
+                    "on-secondary": "#003824",
+                    "on-primary": "#3f2e00",
+                    "tertiary-fixed": "#ffdf90",
+                    "tertiary-container": "#e1bb51",
+                    "secondary-container": "#00a572",
+                    "primary-container": "#e5b94b",
+                    "on-tertiary": "#3d2e00",
+                    "tertiary-fixed-dim": "#e9c258",
+                    "on-tertiary-container": "#604b00",
+                    "on-secondary-container": "#00311f",
+                    "on-primary-container": "#624a00",
+                    "surface-container-low": "#191c21",
+                    "primary": "#ffd675",
+                    "on-error": "#690005",
+                    "surface-container": "#1d2025",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-surface-variant": "#d1c5b0",
+                    "surface": "#111319",
+                    "on-background": "#e1e2ea",
+                    "surface-container-highest": "#32353b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "40px",
+                    "gutter": "20px",
+                    "xl": "64px",
+                    "base": "4px",
+                    "sm": "16px",
+                    "md": "24px",
+                    "xs": "8px",
+                    "margin": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": [
+                            "Cormorant Garamond"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Cormorant Garamond"
+                    ],
+                    "data-lg": [
+                            "JetBrains Mono"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "data-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<nav class="bg-slate-950/80 backdrop-blur-xl font-noto-serif text-sm tracking-tight fixed top-0 w-full z-50 shadow-2xl shadow-amber-500/10 border-b border-amber-500/20 flex justify-between items-center h-16 px-8 w-full max-w-full">
+<div class="flex items-center space-x-8">
+<div class="text-2xl font-black text-amber-500 tracking-tighter uppercase">ELITE PRECISION</div>
+<div class="hidden md:flex space-x-6">
+<a class="text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Strategy</a>
+<a class="text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Calculators</a>
+<a class="text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Session Tracker</a>
+<a class="text-amber-400 border-b-2 border-amber-500 pb-1 hover:text-amber-200 transition-colors duration-300 scale-95 duration-150" href="#">Analytics</a>
+</div>
+</div>
+<div class="flex items-center space-x-6">
+<button class="text-amber-500 hover:text-amber-200 transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</button>
+<button class="text-amber-500 hover:text-amber-200 transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="text-amber-500 hover:text-amber-200 transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<img alt="User Premium Avatar" class="w-8 h-8 rounded-full border border-amber-500/50" data-alt="A small circular avatar image suitable for a high-end application profile icon. The image should depict a subtle, minimalist geometric design in gold on a deep charcoal background, reflecting a premium, professional identity within a luxury financial or analytical interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdnJt2trbpKpGuhkmCbROGUkXE6naK5mqFxtAfoT4FW_VcvNgY9VLbux6-e9CrN_WA4mdv1diJo9oPHDVcWjDDg9DdJGvrGaAYyTzTwXTwX19zXVR7Zn-Pi5FenqjSRJheI93Kl96v9OXbipPyKFrUT8iFZ3PTuzUEMJjmvJQ91EJEL0l92Zdz4ha4Ksd0Oo6s9S0U_M_U6e0ufZBQTh1LsyuTGGMcCUa05xdnFVRKRLO-jTLjSF0Pg5agKwJSiJGayOGpYJOxRWZE"/>
+</div>
+</nav>
+<div class="flex flex-1 pt-16 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="bg-slate-950 text-amber-500 font-noto-serif uppercase tracking-widest text-xs fixed left-0 top-16 h-screen w-64 border-r border-amber-500/10 border-r border-amber-500/20 flex flex-col py-6 space-y-4 shadow-none hidden md:flex z-40">
+<div class="px-6 pb-6 border-b border-amber-500/20">
+<div class="flex items-center space-x-4 mb-4">
+<img alt="Strategy Master Status" class="w-10 h-10 rounded border border-amber-500" data-alt="A small square avatar image representing a high-tier status in a professional dashboard. The image should feature an abstract, sharp-edged gold insignia on a deep navy background, conveying authority and precision within a dark-mode luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBktQlaz7r_Y79S2YZESXtFfHMQhWR9IcWBDOyrm9sIfIW1V1XNOowan_STeyaPkA3ZRhlbHOYoO9S8EZ_nCBClsNVwz3KxLLd7cciahLLSAytY230V6jCixuQQl1cN5PoPVzhfCaf7blZq2EZDEtVvmm1VocJR9Ib2oOgkrftfu0GfRYlgjb5iWgScL23XqO2q4dqulULs-OFT4_wlK6kPjs_GPYNulxr5jpBIITSmJfuxnTJTmUG5iG3MN7aju4VRja_L1b2kSlhu"/>
+<div>
+<div class="text-amber-500 font-bold">The Vault</div>
+<div class="text-slate-500 text-[10px]">Elite Tier</div>
+</div>
+</div>
+<button class="w-full py-2 bg-gradient-to-r from-[#e5b94b] to-[#ffd76a] text-[#0a0d12] rounded font-bold hover:brightness-110 transition-all shadow-[0_0_10px_rgba(229,185,75,0.3)]">Upgrade to Pro</button>
+</div>
+<nav class="flex-1 overflow-y-auto px-4 space-y-2">
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="spades">playing_cards</span>
+<span>Blackjack</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="hearts">person_heart</span>
+<span>Baccarat</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="diamond">diamond</span>
+<span>Roulette</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="clubs">groups</span>
+<span>Craps</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="casino">casino</span>
+<span>Pai Gow</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span>Poker</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded bg-amber-500/10 text-amber-500 border-l-4 border-amber-500 hover:bg-slate-900 hover:text-amber-400 transition-all translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="token">token</span>
+<span>Crypto Originals</span>
+</a>
+</nav>
+<div class="px-4 pt-4 border-t border-amber-500/20 space-y-2">
+<a class="flex items-center space-x-3 px-4 py-2 rounded text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span>Support</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2 rounded text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 p-margin overflow-y-auto bg-background">
+<div class="max-w-7xl mx-auto space-y-md">
+<!-- Header -->
+<header class="flex justify-between items-end border-b border-outline-variant pb-md">
+<div>
+<h1 class="font-headline-md text-headline-md text-primary mb-xs">Syndicate Operations</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Global Quant Team Beta</p>
+</div>
+<div class="flex space-x-sm">
+<div class="bg-surface-container-low px-sm py-xs rounded border border-outline-variant flex items-center space-x-xs">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="fiber_manual_record">fiber_manual_record</span>
+<span class="font-label-sm text-label-sm text-on-surface">Systems Nominal</span>
+</div>
+</div>
+</header>
+<!-- Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-sm">
+<!-- The Vault (Hero Metric) -->
+<div class="md:col-span-8 bg-surface-container-high rounded-xl p-md border border-outline-variant relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-50"></div>
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-label-sm text-label-sm text-primary mb-base uppercase">Syndicate Vault Total</h2>
+<div class="font-data-lg text-data-lg text-on-surface flex items-baseline space-x-xs">
+<span class="text-primary/70">$</span>
+<span>12,450,000.00</span>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full border border-primary/30 flex items-center justify-center text-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+<div class="mt-lg grid grid-cols-3 gap-sm">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-base">Deployed Capital</div>
+<div class="font-data-lg text-data-lg text-on-surface text-xl">$4.2M</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-base">Liquid Reserves</div>
+<div class="font-data-lg text-data-lg text-on-surface text-xl">$8.25M</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-base">24h Alpha</div>
+<div class="font-data-lg text-data-lg text-secondary text-xl flex items-center">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="trending_up">trending_up</span>
+                                        +2.4%
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Strategy Sync -->
+<div class="md:col-span-4 bg-surface-container-low rounded-xl p-md border-l-4 border-primary shadow-[0_0_20px_rgba(229,185,75,0.05)] flex flex-col">
+<h2 class="font-label-sm text-label-sm text-primary mb-sm uppercase flex items-center">
+<span class="material-symbols-outlined mr-xs text-sm" data-icon="cell_tower">cell_tower</span>
+                            Strategy Sync Push
+                        </h2>
+<div class="flex-1 flex flex-col justify-center space-y-md">
+<div class="bg-background rounded p-sm border border-outline-variant">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-base">Active Deviation Protocol</div>
+<div class="font-headline-md text-headline-md text-on-surface mb-xs">Fab Four v2.1</div>
+<p class="text-sm text-on-surface-variant mb-sm">Pushing True Count +3 deviations to all active field operatives.</p>
+<div class="flex items-center justify-between">
+<span class="text-xs text-secondary flex items-center"><span class="material-symbols-outlined text-[10px] mr-1" data-icon="check_circle">check_circle</span> 12 Units Ready</span>
+</div>
+</div>
+<button class="w-full py-3 bg-gradient-to-r from-primary-container to-tertiary text-on-primary-container rounded font-bold hover:brightness-110 transition-all uppercase tracking-wider text-sm shadow-[0_0_15px_rgba(229,185,75,0.2)]">Execute Push</button>
+</div>
+</div>
+<!-- Global Table Coverage (Map) -->
+<div class="md:col-span-8 bg-surface-container-high rounded-xl p-md border border-outline-variant h-[400px] flex flex-col">
+<div class="flex justify-between items-center mb-sm">
+<h2 class="font-label-sm text-label-sm text-primary uppercase">Global Table Coverage</h2>
+<div class="flex space-x-2">
+<button class="px-3 py-1 text-xs rounded border border-outline-variant text-on-surface bg-surface hover:bg-surface-variant transition">Live</button>
+<button class="px-3 py-1 text-xs rounded border border-outline-variant text-on-surface-variant hover:bg-surface-variant transition">Heatmap</button>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant relative">
+<!-- Simulated Map Image -->
+<img alt="Global Table Coverage Map" class="w-full h-full object-cover opacity-60 mix-blend-screen" data-alt="A stylized, abstract digital map of the world rendered in a dark mode aesthetic. The map uses deep charcoal tones for landmasses and subtle navy for oceans. Small, glowing gold dots and connecting lines indicate active financial or analytical activity across various global financial hubs, with a particular cluster shining brightly near Las Vegas, reflecting a high-tech, precision tracking system." data-location="Las Vegas" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPpRRwtGKa4P-UT5t_i3IpxCgRxu6EBJtUxOpIu-JRfjihMH5F4iNtDcHmu-vk32E7dQa8NXbcWhVnJYs2GOCacgeXg2Sd3sSzOIjW1PfuKxckcuhsTd9zehqabYsBP42eL-iKzzJb1606Fvbk2zW1NA03c2ExdQmp62L5e760XJDj317qo7oYygXlOWVbrsTBNdY83FPDWsRzgJKqbOKKseU1kzKfGofeswKzSoDtJeNMkqaEY8dI2Rgvkixw4pCsUrKDmBMC093_"/>
+<!-- Map Overlays (Simulated Pins) -->
+<div class="absolute top-[30%] left-[20%] w-3 h-3 bg-secondary rounded-full shadow-[0_0_10px_rgba(78,222,163,0.8)]"></div>
+<div class="absolute top-[40%] left-[22%] w-2 h-2 bg-primary rounded-full shadow-[0_0_8px_rgba(255,214,117,0.8)]"></div>
+<div class="absolute top-[35%] left-[80%] w-3 h-3 bg-secondary rounded-full shadow-[0_0_10px_rgba(78,222,163,0.8)] animate-pulse"></div>
+</div>
+</div>
+<!-- Leaderboard / Activity -->
+<div class="md:col-span-4 grid grid-rows-2 gap-sm h-[400px]">
+<!-- Top Performers -->
+<div class="bg-surface-container-high rounded-xl p-md border border-outline-variant flex flex-col overflow-hidden">
+<h2 class="font-label-sm text-label-sm text-primary mb-sm uppercase border-b border-outline-variant pb-xs">Top Operatives (Session)</h2>
+<div class="flex-1 overflow-y-auto pr-2 space-y-3 mt-xs">
+<div class="flex justify-between items-center group">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded bg-surface border border-primary/50 flex items-center justify-center text-primary font-bold text-sm">1</div>
+<div>
+<div class="font-label-sm text-on-surface">Agent K</div>
+<div class="text-xs text-on-surface-variant">Bellagio • Shoe 4</div>
+</div>
+</div>
+<div class="font-data-lg text-data-lg text-secondary text-base">+12.5 U</div>
+</div>
+<div class="flex justify-between items-center group">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded bg-surface border border-outline-variant flex items-center justify-center text-on-surface-variant font-bold text-sm">2</div>
+<div>
+<div class="font-label-sm text-on-surface">Cipher</div>
+<div class="text-xs text-on-surface-variant">Aria • Shoe 2</div>
+</div>
+</div>
+<div class="font-data-lg text-data-lg text-secondary text-base">+8.2 U</div>
+</div>
+<div class="flex justify-between items-center group">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded bg-surface border border-outline-variant flex items-center justify-center text-on-surface-variant font-bold text-sm">3</div>
+<div>
+<div class="font-label-sm text-on-surface">Null</div>
+<div class="text-xs text-on-surface-variant">Wynn • Shoe 6</div>
+</div>
+</div>
+<div class="font-data-lg text-data-lg text-primary text-base">+4.0 U</div>
+</div>
+</div>
+</div>
+<!-- Real-time Feed -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant flex flex-col overflow-hidden relative">
+<!-- Glass overlay for depth -->
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent pointer-events-none z-10"></div>
+<h2 class="font-label-sm text-label-sm text-on-surface-variant mb-sm uppercase flex items-center">
+<span class="w-2 h-2 rounded-full bg-secondary mr-2 animate-pulse shadow-[0_0_5px_rgba(78,222,163,0.8)]"></span>
+                                Live Feed
+                            </h2>
+<div class="flex-1 overflow-y-auto space-y-4 pb-sm relative z-0">
+<div class="flex space-x-3 opacity-100">
+<div class="text-secondary mt-1"><span class="material-symbols-outlined text-sm" data-icon="add_circle">add_circle</span></div>
+<div>
+<div class="text-sm text-on-surface"><span class="font-bold text-primary">Agent K</span> signaled Double Down execution.</div>
+<div class="text-xs text-on-surface-variant font-data-lg mt-1">TC: +4 • Bet: 4U</div>
+</div>
+</div>
+<div class="flex space-x-3 opacity-80">
+<div class="text-primary mt-1"><span class="material-symbols-outlined text-sm" data-icon="sync">sync</span></div>
+<div>
+<div class="text-sm text-on-surface"><span class="font-bold text-primary">Cipher</span> completed shoe.</div>
+<div class="text-xs text-on-surface-variant font-data-lg mt-1">Net: +2.5U • Time: 42m</div>
+</div>
+</div>
+<div class="flex space-x-3 opacity-50">
+<div class="text-error mt-1"><span class="material-symbols-outlined text-sm" data-icon="warning">warning</span></div>
+<div>
+<div class="text-sm text-on-surface">Heat alert generated near <span class="font-bold text-primary">Null</span>.</div>
+<div class="text-xs text-on-surface-variant font-data-lg mt-1">Protocol: Evasive Maneuver</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Casino Calculator - Syndicate Recruiter</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#ffdf90",
+                      "surface-bright": "#36393f",
+                      "error-container": "#93000a",
+                      "surface-variant": "#32353b",
+                      "primary": "#ffd675",
+                      "surface-container-low": "#191c21",
+                      "on-secondary-fixed": "#002113",
+                      "inverse-primary": "#775a00",
+                      "on-tertiary": "#3d2e00",
+                      "on-primary-fixed": "#251a00",
+                      "inverse-surface": "#e1e2ea",
+                      "surface-container-lowest": "#0b0e13",
+                      "secondary-container": "#00a572",
+                      "background": "#111319",
+                      "error": "#ffb4ab",
+                      "tertiary-container": "#e1bb51",
+                      "secondary": "#4edea3",
+                      "surface-dim": "#111319",
+                      "outline-variant": "#4e4636",
+                      "surface": "#111319",
+                      "on-primary": "#3f2e00",
+                      "on-surface-variant": "#d1c5b0",
+                      "on-background": "#e1e2ea",
+                      "tertiary-fixed-dim": "#e9c258",
+                      "outline": "#9a8f7c",
+                      "primary-fixed-dim": "#edc152",
+                      "on-tertiary-container": "#604b00",
+                      "on-primary-fixed-variant": "#5a4300",
+                      "primary-fixed": "#ffdf99",
+                      "on-secondary": "#003824",
+                      "on-primary-container": "#624a00",
+                      "on-error-container": "#ffdad6",
+                      "primary-container": "#e5b94b",
+                      "surface-container": "#1d2025",
+                      "secondary-fixed": "#6ffbbe",
+                      "inverse-on-surface": "#2e3036",
+                      "surface-tint": "#edc152",
+                      "on-surface": "#e1e2ea",
+                      "on-tertiary-fixed": "#241a00",
+                      "on-error": "#690005",
+                      "on-tertiary-fixed-variant": "#584400",
+                      "on-secondary-container": "#00311f",
+                      "tertiary": "#fed76a",
+                      "surface-container-highest": "#32353b",
+                      "surface-container-high": "#272a30",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-secondary-fixed-variant": "#005236"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "gutter": "20px",
+                      "xl": "64px",
+                      "sm": "16px",
+                      "margin": "32px",
+                      "xs": "8px",
+                      "md": "24px",
+                      "lg": "40px"
+              },
+              "fontFamily": {
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Cormorant Garamond"
+                      ],
+                      "display-lg": [
+                              "Cormorant Garamond"
+                      ],
+                      "data-lg": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<nav class="bg-[#0a0d12]/95 backdrop-blur-md shadow-2xl shadow-black/50 fixed w-full top-0 z-50 border-b border-amber-500/20 flex justify-between items-center px-8 py-4 h-16">
+<div class="text-2xl font-bold tracking-tighter text-amber-500 font-serif">Casino Calculator</div>
+<div class="hidden md:flex space-x-8">
+<a class="text-slate-500 hover:text-amber-300 transition-colors duration-200 font-serif text-sm tracking-wide" href="#">Strategy</a>
+<a class="text-amber-400 border-b-2 border-amber-500 pb-1 font-serif text-sm tracking-wide active:scale-95 transition-transform" href="#">Calculators</a>
+<a class="text-slate-500 hover:text-amber-300 transition-colors duration-200 font-serif text-sm tracking-wide" href="#">Session Tracker</a>
+<a class="text-slate-500 hover:text-amber-300 transition-colors duration-200 font-serif text-sm tracking-wide" href="#">Analytics</a>
+</div>
+<div class="flex space-x-4 text-amber-500">
+<button class="hover:text-amber-300 transition-colors duration-200">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<button class="hover:text-amber-300 transition-colors duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</nav>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col bg-[#12161e] h-[calc(100vh-64px)] w-64 border-r border-amber-500/10 shadow-[4px_0_24px_rgba(0,0,0,0.5)] fixed left-0 py-6 transition-all duration-300 ease-out z-40">
+<nav class="flex-1 space-y-2 mt-8">
+<a class="flex items-center px-6 py-3 text-slate-400 opacity-80 hover:bg-amber-500/5 hover:text-amber-400 font-serif uppercase text-xs tracking-widest transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mr-4">playing_cards</span>
+                    Blackjack
+                </a>
+<a class="flex items-center px-6 py-3 text-slate-400 opacity-80 hover:bg-amber-500/5 hover:text-amber-400 font-serif uppercase text-xs tracking-widest transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mr-4">casino</span>
+                    Roulette
+                </a>
+<a class="flex items-center px-6 py-3 text-slate-400 opacity-80 hover:bg-amber-500/5 hover:text-amber-400 font-serif uppercase text-xs tracking-widest transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mr-4">style</span>
+                    Poker
+                </a>
+<a class="flex items-center px-6 py-3 bg-[#0a0d12] text-amber-500 border-l-4 border-amber-500 shadow-[0_0_15px_rgba(229,185,75,0.2)] font-serif uppercase text-xs tracking-widest transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mr-4">payments</span>
+                    Baccarat
+                </a>
+<a class="flex items-center px-6 py-3 text-slate-400 opacity-80 hover:bg-amber-500/5 hover:text-amber-400 font-serif uppercase text-xs tracking-widest transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mr-4">casino</span>
+                    Slots
+                </a>
+</nav>
+<div class="mt-auto space-y-2 px-6">
+<a class="flex items-center py-2 text-slate-400 opacity-80 hover:text-amber-400 font-serif uppercase text-xs tracking-widest transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mr-4 text-amber-500">settings</span>
+                    Settings
+                </a>
+<a class="flex items-center py-2 text-slate-400 opacity-80 hover:text-amber-400 font-serif uppercase text-xs tracking-widest transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mr-4 text-amber-500">contact_support</span>
+                    Live Support
+                </a>
+</div>
+</aside>
+<!-- Main Content (The Arena) -->
+<main class="flex-1 ml-0 md:ml-64 p-margin overflow-y-auto bg-surface-container-lowest">
+<header class="mb-lg">
+<h1 class="font-display-lg text-display-lg text-primary-container mb-xs">Syndicate Recruitment</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Connect with elite gambling syndicates. Verify your edge, secure backing, or join a specialized team of quant professionals.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+<!-- Earnings Verification (Sync) - Wide Card -->
+<section class="col-span-1 md:col-span-12 lg:col-span-8 bg-surface-container-low rounded-xl border border-outline-variant p-sm shadow-lg relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/5 to-transparent pointer-events-none"></div>
+<div class="flex justify-between items-start mb-md relative z-10">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center">
+<span class="material-symbols-outlined mr-xs text-secondary">verified</span>
+                                Earnings Verification
+                            </h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-base">Platform History Sync Active</p>
+</div>
+<button class="px-sm py-xs bg-surface border border-primary-container text-primary-container font-label-sm text-label-sm rounded hover:bg-primary-container/10 transition-colors flex items-center">
+<span class="material-symbols-outlined mr-xs text-sm">sync</span>
+                            Refresh Data
+                        </button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-sm relative z-10">
+<div class="bg-surface rounded-lg p-sm border border-outline-variant/50">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-base">Verified ROI (30d)</span>
+<span class="font-data-lg text-data-lg text-secondary drop-shadow-[0_0_8px_rgba(78,222,163,0.3)]">+14.2%</span>
+</div>
+<div class="bg-surface rounded-lg p-sm border border-outline-variant/50">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-base">Tracked Hands</span>
+<span class="font-data-lg text-data-lg text-on-surface">12,450</span>
+</div>
+<div class="bg-surface rounded-lg p-sm border border-outline-variant/50">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-base">Risk Adjusted Yield</span>
+<span class="font-data-lg text-data-lg text-primary-container">2.8 <span class="text-sm text-on-surface-variant font-body-md">Sharpe</span></span>
+</div>
+</div>
+</section>
+<!-- Career Pathing / Certifications - Tall Card -->
+<section class="col-span-1 md:col-span-6 lg:col-span-4 bg-surface-container-low rounded-xl border border-outline-variant p-sm shadow-lg row-span-2 flex flex-col">
+<div class="mb-md">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center">
+<span class="material-symbols-outlined mr-xs text-primary-container">military_tech</span>
+                            Strategy Certifications
+                        </h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-base">Validate your edge to unlock high-tier syndicates.</p>
+</div>
+<div class="space-y-sm flex-1 overflow-y-auto pr-2">
+<!-- Cert Item -->
+<div class="bg-surface p-sm rounded border border-outline-variant/50 flex flex-col relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-r from-secondary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-base relative z-10">
+<h3 class="font-body-md text-body-md text-on-surface font-semibold">GTO No-Limit Hold'em</h3>
+<span class="bg-secondary/20 text-secondary px-2 py-1 rounded text-[10px] font-bold tracking-wider uppercase">Passed</span>
+</div>
+<div class="flex justify-between items-end mt-auto relative z-10">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Accuracy: 98.5%</span>
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+</div>
+</div>
+<!-- Cert Item -->
+<div class="bg-surface p-sm rounded border-l-2 border-primary-container border-y border-r border-outline-variant/50 flex flex-col relative overflow-hidden shadow-[0_0_15px_rgba(229,185,75,0.05)]">
+<div class="flex justify-between items-start mb-base">
+<h3 class="font-body-md text-body-md text-on-surface font-semibold">Advanced Card Counting</h3>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-1 rounded text-[10px] font-bold tracking-wider uppercase">Pending</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-sm">Test covers Hi-Lo, True Count conversion, and deck estimation.</p>
+<button class="w-full py-2 bg-primary-container/10 text-primary-container border border-primary-container/50 font-label-sm text-label-sm rounded hover:bg-primary-container hover:text-on-primary transition-colors">Start Assessment</button>
+</div>
+<!-- Cert Item -->
+<div class="bg-surface p-sm rounded border border-outline-variant/50 flex flex-col opacity-75">
+<div class="flex justify-between items-start mb-base">
+<h3 class="font-body-md text-body-md text-on-surface font-semibold">Baccarat Statistical Modeler</h3>
+<span class="material-symbols-outlined text-outline-variant">lock</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Requires 10,000 tracked hands to unlock.</p>
+</div>
+</div>
+</section>
+<!-- Active Syndicates List -->
+<section class="col-span-1 md:col-span-12 lg:col-span-8 bg-surface-container-low rounded-xl border border-outline-variant p-sm shadow-lg">
+<div class="flex justify-between items-end mb-md border-b border-outline-variant/50 pb-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Active Syndicates</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-base">Teams actively recruiting specialists.</p>
+</div>
+<button class="text-primary-container hover:text-primary font-label-sm text-label-sm flex items-center">
+                            View All <span class="material-symbols-outlined ml-xs text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="space-y-sm">
+<!-- Syndicate Item -->
+<div class="flex flex-col sm:flex-row items-center justify-between p-sm bg-surface rounded-lg border border-outline-variant/50 hover:border-primary-container/50 transition-colors group">
+<div class="flex items-center mb-sm sm:mb-0 w-full sm:w-auto">
+<div class="w-12 h-12 bg-surface-variant rounded flex items-center justify-center mr-sm border border-outline-variant">
+<span class="material-symbols-outlined text-primary-container">groups</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md text-on-surface font-semibold group-hover:text-primary-container transition-colors">The Macau Collective</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Looking for: <span class="text-on-surface">Baccarat Specialists</span></p>
+</div>
+</div>
+<div class="flex items-center w-full sm:w-auto justify-between sm:justify-end space-x-md">
+<div class="text-right">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Min. Bankroll</span>
+<span class="font-data-lg text-lg text-on-surface">$50k</span>
+</div>
+<button class="px-sm py-2 bg-gradient-to-r from-primary-container to-primary text-on-primary font-label-sm text-label-sm rounded hover:shadow-[0_0_15px_rgba(229,185,75,0.4)] transition-all">Apply</button>
+</div>
+</div>
+<!-- Syndicate Item -->
+<div class="flex flex-col sm:flex-row items-center justify-between p-sm bg-surface rounded-lg border border-outline-variant/50 hover:border-primary-container/50 transition-colors group">
+<div class="flex items-center mb-sm sm:mb-0 w-full sm:w-auto">
+<div class="w-12 h-12 bg-surface-variant rounded flex items-center justify-center mr-sm border border-outline-variant">
+<span class="material-symbols-outlined text-primary-container">query_stats</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md text-on-surface font-semibold group-hover:text-primary-container transition-colors">Variance Hawks</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Looking for: <span class="text-on-surface">Statistical Analysts (Python/R)</span></p>
+</div>
+</div>
+<div class="flex items-center w-full sm:w-auto justify-between sm:justify-end space-x-md">
+<div class="text-right">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Min. Bankroll</span>
+<span class="font-data-lg text-lg text-on-surface">N/A</span>
+</div>
+<button class="px-sm py-2 bg-gradient-to-r from-primary-container to-primary text-on-primary font-label-sm text-label-sm rounded hover:shadow-[0_0_15px_rgba(229,185,75,0.4)] transition-all">Apply</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Backer/Staking Marketplace -->
+<section class="col-span-1 md:col-span-12 lg:col-span-12 bg-surface-container-low rounded-xl border border-outline-variant p-sm shadow-lg mt-sm">
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center">
+<span class="material-symbols-outlined mr-xs text-primary-container">handshake</span>
+                            Staking Marketplace
+                        </h2>
+<div class="flex space-x-xs">
+<button class="px-sm py-xs bg-surface-variant text-on-surface font-label-sm text-label-sm rounded border border-outline-variant hover:bg-surface-bright transition-colors">Offer Staking</button>
+<button class="px-sm py-xs bg-primary-container/10 text-primary-container font-label-sm text-label-sm rounded border border-primary-container/50 hover:bg-primary-container hover:text-on-primary transition-colors">Request Backing</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/50">
+<th class="py-sm px-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Player/Entity</th>
+<th class="py-sm px-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Game Focus</th>
+<th class="py-sm px-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Action Required</th>
+<th class="py-sm px-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Markup/Cut</th>
+<th class="py-sm px-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<tr class="border-b border-outline-variant/20 hover:bg-surface-variant/30 transition-colors">
+<td class="py-sm px-xs font-semibold flex items-center">
+<div class="w-8 h-8 rounded-full bg-surface border border-outline-variant mr-xs flex items-center justify-center overflow-hidden">
+<img alt="Player profile" class="w-full h-full object-cover" data-alt="A close-up portrait of a serious, sharply dressed professional in a dimly lit, high-end casino environment. The lighting is moody, with subtle gold highlights reflecting off their glasses, emphasizing the elite, precise, and analytical aesthetic of the UI. The background is a soft, dark blur." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFvsA86QS3iVqVKSzoXZVTKx5MTKIbI3L5fmuEvOXHm3uGIlRxxJoonrgSoiWU1OL2oF69FRlRGGV-2Jz0dzH9gmT8chOydUo2iQro61g7D2pacPAiu27rjP5uJwyrhEz3UZuYQ-eivBEJuSwOt1wc3uGocPkEuDJ32q-FrH6bjo8TIoHiRmZzl4RJDX--q5qIn4gfVY0bMlExifOuDY9WCOqRRzePkWXDf3bdmyw9CF-fbLOfPlXjlUgexV0b_FdmxhC91TmW69nD"/>
+</div>
+                                        AlphaVantage
+                                    </td>
+<td class="py-sm px-xs text-on-surface-variant">NLHE Tournaments</td>
+<td class="py-sm px-xs font-data-lg text-lg">$10,000 Package</td>
+<td class="py-sm px-xs text-right text-primary-container">1.15 MU</td>
+<td class="py-sm px-xs text-right"><span class="bg-secondary/20 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase">Funding</span></td>
+</tr>
+<tr class="hover:bg-surface-variant/30 transition-colors">
+<td class="py-sm px-xs font-semibold flex items-center">
+<div class="w-8 h-8 rounded-full bg-surface border border-outline-variant mr-xs flex items-center justify-center overflow-hidden text-primary-container">
+<span class="material-symbols-outlined text-sm">precision_manufacturing</span>
+</div>
+                                        Omega Syndicate
+                                    </td>
+<td class="py-sm px-xs text-on-surface-variant">Card Counting (Shoe Games)</td>
+<td class="py-sm px-xs font-data-lg text-lg">Seeking $50k Bankroll</td>
+<td class="py-sm px-xs text-right text-primary-container">60/40 Split</td>
+<td class="py-sm px-xs text-right"><span class="bg-surface-variant text-on-surface-variant px-2 py-1 rounded text-[10px] font-bold uppercase">Reviewing</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

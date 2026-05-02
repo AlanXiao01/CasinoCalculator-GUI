@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elite Precision Poker Solver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#0b0e13",
+                      "tertiary": "#fed76a",
+                      "secondary-fixed-dim": "#4edea3",
+                      "surface-container-highest": "#32353b",
+                      "on-primary-fixed-variant": "#5a4300",
+                      "surface-container": "#1d2025",
+                      "on-primary": "#3f2e00",
+                      "outline": "#9a8f7c",
+                      "surface-variant": "#32353b",
+                      "on-tertiary-container": "#604b00",
+                      "tertiary-fixed-dim": "#e9c258",
+                      "surface-container-low": "#191c21",
+                      "primary": "#ffd675",
+                      "on-secondary": "#003824",
+                      "tertiary-fixed": "#ffdf90",
+                      "surface-tint": "#edc152",
+                      "outline-variant": "#4e4636",
+                      "on-secondary-fixed": "#002113",
+                      "surface-bright": "#36393f",
+                      "surface-dim": "#111319",
+                      "primary-fixed": "#ffdf99",
+                      "on-secondary-fixed-variant": "#005236",
+                      "tertiary-container": "#e1bb51",
+                      "surface": "#111319",
+                      "on-tertiary-fixed-variant": "#584400",
+                      "on-primary-container": "#624a00",
+                      "secondary-container": "#00a572",
+                      "inverse-primary": "#775a00",
+                      "on-error": "#690005",
+                      "primary-fixed-dim": "#edc152",
+                      "on-surface": "#e1e2ea",
+                      "on-surface-variant": "#d1c5b0",
+                      "on-secondary-container": "#00311f",
+                      "on-background": "#e1e2ea",
+                      "secondary": "#4edea3",
+                      "on-primary-fixed": "#251a00",
+                      "inverse-on-surface": "#2e3036",
+                      "on-tertiary": "#3d2e00",
+                      "secondary-fixed": "#6ffbbe",
+                      "primary-container": "#e5b94b",
+                      "inverse-surface": "#e1e2ea",
+                      "background": "#111319",
+                      "error-container": "#93000a",
+                      "error": "#ffb4ab",
+                      "on-tertiary-fixed": "#241a00",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-high": "#272a30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "20px",
+                      "base": "4px",
+                      "xl": "64px",
+                      "sm": "16px",
+                      "lg": "40px",
+                      "md": "24px",
+                      "margin": "32px",
+                      "xs": "8px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Cormorant Garamond"
+                      ],
+                      "headline-md": [
+                              "Cormorant Garamond"
+                      ],
+                      "data-lg": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "data-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+      </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md min-h-screen">
+<!-- TopAppBar from JSON -->
+<header class="bg-slate-950/80 backdrop-blur-xl fixed top-0 w-full z-50 border-b border-amber-500/20 shadow-2xl shadow-amber-500/10 flex justify-between items-center h-16 px-8 max-w-full">
+<div class="flex items-center space-x-gutter">
+<span class="text-2xl font-black text-amber-500 tracking-tighter uppercase font-display-lg">ELITE PRECISION</span>
+<nav class="hidden md:flex space-x-md">
+<a class="text-slate-400 font-label-sm hover:text-amber-200 transition-colors duration-300" href="#">Strategy</a>
+<a class="text-slate-400 font-label-sm hover:text-amber-200 transition-colors duration-300" href="#">Calculators</a>
+<a class="text-slate-400 font-label-sm hover:text-amber-200 transition-colors duration-300" href="#">Session Tracker</a>
+<a class="text-slate-400 font-label-sm hover:text-amber-200 transition-colors duration-300" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center space-x-sm">
+<button class="text-amber-500 hover:text-amber-200 transition-colors duration-300">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+<button class="text-amber-500 hover:text-amber-200 transition-colors duration-300">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-amber-500 hover:text-amber-200 transition-colors duration-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="User Premium Avatar" class="w-8 h-8 rounded-full border border-amber-500/50" data-alt="A small, high-resolution portrait of a sophisticated user avatar, suitable for a premium casino or financial dashboard. The image is cropped to a circle and features subtle gold and dark lighting, reflecting the Elite Precision aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANN0krRekHHjNj1Vrc-2NOzscCSmo80MKJEsp6YmyAGt4OUeEtffLxrRBH_IgLBCU9xObIWKdd4iQlCLmySKfoLQzw0s3Ho3vHsbf179-jIgrbIIjDazARjZAgYdpTUVmKYRi6UmwyhG2BGM-dIvCz2bF-OlExVoI75BZSKSCA7ZCk8IGfHO6OlCpnSGqQBpkGdUuOCop4vGocXiYbrq7lLoBE-YlFeS_MdmyVn5qOZZki-y5993QLtgu7F1FMSMGwl6mHgIwq_iLF"/>
+</div>
+</header>
+<!-- SideNavBar from JSON -->
+<nav class="bg-slate-950 fixed left-0 top-16 h-screen w-64 border-r border-amber-500/10 flex flex-col py-6 space-y-4">
+<div class="px-sm pb-md border-b border-amber-500/20">
+<div class="flex items-center space-x-sm">
+<img alt="Strategy Master Status" class="w-10 h-10 rounded-full border-2 border-amber-500" data-alt="A stylized, premium icon representing a high-tier strategy master status, such as a gold crown or intricate geometrical shape against a dark, moody background. It conveys authority and elite ranking." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC7GEWpIj_0IImCm8Si2MEoLFVaf67YCKoH_7_5_yAOPsNItyEBHx_qoAE8tJtRy4yfvPlCFLuEjnXB5W1Hh-6hPmWK4YwOX1CA-xvrJmZYPbTYPJD6O0wlQSALy22Z0s5HY52vDZCsTJ8AIZY5QkP4peAbSbiiDLoKfe7Vxz5TYRGQgA0VYvOlDZB6NwhEcmxUmoHj5-YA9GWJcNN5W0p0QPlXQZG2nlxAUTGgFlVAcpOZO24hYoDoaHa4-Y1RRT77Zym4txCCX8M"/>
+<div>
+<h2 class="text-amber-500 font-bold font-headline-md text-sm">The Vault</h2>
+<p class="font-label-sm text-slate-500 uppercase">Elite Tier</p>
+</div>
+</div>
+<button class="mt-sm w-full bg-gradient-to-r from-primary-container to-primary text-on-primary font-label-sm py-xs px-sm rounded hover:brightness-110 transition-all">Upgrade to Pro</button>
+</div>
+<div class="flex-1 overflow-y-auto space-y-xs px-xs">
+<a class="flex items-center px-sm py-xs text-slate-500 font-noto-serif uppercase tracking-widest text-xs hover:bg-slate-900 hover:text-amber-400 transition-all rounded" href="#">
+<span class="material-symbols-outlined mr-sm">playing_cards</span> Blackjack
+            </a>
+<a class="flex items-center px-sm py-xs text-slate-500 font-noto-serif uppercase tracking-widest text-xs hover:bg-slate-900 hover:text-amber-400 transition-all rounded" href="#">
+<span class="material-symbols-outlined mr-sm">person_heart</span> Baccarat
+            </a>
+<a class="flex items-center px-sm py-xs text-slate-500 font-noto-serif uppercase tracking-widest text-xs hover:bg-slate-900 hover:text-amber-400 transition-all rounded" href="#">
+<span class="material-symbols-outlined mr-sm">diamond</span> Roulette
+            </a>
+<a class="flex items-center px-sm py-xs text-slate-500 font-noto-serif uppercase tracking-widest text-xs hover:bg-slate-900 hover:text-amber-400 transition-all rounded" href="#">
+<span class="material-symbols-outlined mr-sm">groups</span> Craps
+            </a>
+<a class="flex items-center px-sm py-xs text-slate-500 font-noto-serif uppercase tracking-widest text-xs hover:bg-slate-900 hover:text-amber-400 transition-all rounded" href="#">
+<span class="material-symbols-outlined mr-sm">casino</span> Pai Gow
+            </a>
+<a class="flex items-center px-sm py-xs bg-amber-500/10 text-amber-500 border-l-4 border-amber-500 font-noto-serif uppercase tracking-widest text-xs hover:bg-slate-900 hover:text-amber-400 transition-all translate-x-1 duration-200 rounded-r" href="#">
+<span class="material-symbols-outlined mr-sm">style</span> Poker
+            </a>
+<a class="flex items-center px-sm py-xs text-slate-500 font-noto-serif uppercase tracking-widest text-xs hover:bg-slate-900 hover:text-amber-400 transition-all rounded" href="#">
+<span class="material-symbols-outlined mr-sm">token</span> Crypto Originals
+            </a>
+</div>
+<div class="px-xs pt-sm border-t border-amber-500/20">
+<a class="flex items-center px-sm py-xs text-slate-500 font-noto-serif uppercase tracking-widest text-xs hover:bg-slate-900 hover:text-amber-400 transition-all rounded" href="#">
+<span class="material-symbols-outlined mr-sm">help_outline</span> Support
+            </a>
+<a class="flex items-center px-sm py-xs text-slate-500 font-noto-serif uppercase tracking-widest text-xs hover:bg-slate-900 hover:text-amber-400 transition-all rounded" href="#">
+<span class="material-symbols-outlined mr-sm">logout</span> Sign Out
+            </a>
+</div>
+</nav>
+<!-- Main Content Arena -->
+<main class="ml-64 pt-16 p-margin min-h-screen bg-background">
+<!-- Header -->
+<div class="mb-lg flex justify-between items-end">
+<div>
+<h1 class="font-headline-md text-display-lg text-primary">Texas Hold'em GTO Solver</h1>
+<p class="font-body-md text-on-surface-variant mt-xs">Live Multi-way Analysis &amp; Range Recommendation</p>
+</div>
+<div class="flex space-x-sm">
+<div class="bg-surface-container p-xs rounded border border-outline-variant">
+<span class="font-label-sm text-on-surface-variant block uppercase">Bankroll</span>
+<span class="font-data-lg text-primary">$15,420</span>
+</div>
+<div class="bg-surface-container p-xs rounded border border-outline-variant">
+<span class="font-label-sm text-on-surface-variant block uppercase">Stakes</span>
+<span class="font-data-lg text-primary">5/10</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Column: Table & Input (8 cols) -->
+<div class="col-span-12 xl:col-span-8 flex flex-col gap-gutter">
+<!-- Live Table State -->
+<div class="bg-surface-container-high rounded-xl border border-outline-variant p-sm relative overflow-hidden min-h-[400px] flex items-center justify-center">
+<!-- Felt background representation -->
+<div class="absolute inset-0 opacity-20 bg-gradient-to-br from-secondary-container to-surface"></div>
+<div class="relative w-full max-w-2xl aspect-[2/1] rounded-full border-4 border-surface-container border-t-outline-variant flex items-center justify-center">
+<!-- Community Cards -->
+<div class="flex space-x-xs">
+<div class="w-12 h-16 bg-white rounded border border-surface-container flex flex-col items-center justify-center text-on-error shadow-lg">
+<span class="font-data-lg text-lg leading-none">A</span>
+<span class="material-symbols-outlined text-sm">person_heart</span>
+</div>
+<div class="w-12 h-16 bg-white rounded border border-surface-container flex flex-col items-center justify-center text-surface shadow-lg">
+<span class="font-data-lg text-lg leading-none">K</span>
+<span class="material-symbols-outlined text-sm">playing_cards</span>
+</div>
+<div class="w-12 h-16 bg-white rounded border border-surface-container flex flex-col items-center justify-center text-on-error shadow-lg">
+<span class="font-data-lg text-lg leading-none">J</span>
+<span class="material-symbols-outlined text-sm">diamond</span>
+</div>
+<div class="w-12 h-16 bg-surface-variant rounded border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">help</span>
+</div>
+<div class="w-12 h-16 bg-surface-variant rounded border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">help</span>
+</div>
+</div>
+<!-- Pot -->
+<div class="absolute top-1/4 text-center">
+<span class="font-label-sm text-on-surface-variant uppercase bg-surface-container px-2 py-1 rounded-full border border-outline-variant">Pot: $450</span>
+</div>
+<!-- Player Positions (Simplified for Layout) -->
+<div class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
+<div class="bg-primary/20 p-xs rounded-lg border border-primary backdrop-blur-md mb-xs">
+<div class="flex space-x-1">
+<div class="w-8 h-10 bg-white rounded-sm border border-surface-container flex flex-col items-center justify-center text-on-error">
+<span class="font-data-lg text-xs leading-none">Q</span>
+<span class="material-symbols-outlined text-[10px]">person_heart</span>
+</div>
+<div class="w-8 h-10 bg-white rounded-sm border border-surface-container flex flex-col items-center justify-center text-surface">
+<span class="font-data-lg text-xs leading-none">T</span>
+<span class="material-symbols-outlined text-[10px]">playing_cards</span>
+</div>
+</div>
+</div>
+<span class="font-label-sm text-primary uppercase">Hero (BTN)</span>
+<span class="font-data-lg text-sm text-on-surface">$1,200</span>
+</div>
+</div>
+</div>
+<!-- Hand Input & Bet Control -->
+<div class="bg-surface-container border border-outline-variant rounded-lg p-sm grid grid-cols-2 gap-md">
+<div>
+<h3 class="font-headline-md text-lg text-on-surface mb-sm">Scenario Input</h3>
+<div class="flex space-x-sm mb-sm">
+<input class="bg-surface w-full border border-outline-variant rounded p-xs font-data-lg text-sm text-primary focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Hole Cards (e.g. QhTs)" type="text"/>
+<input class="bg-surface w-full border border-outline-variant rounded p-xs font-data-lg text-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Board (e.g. AhKsJd)" type="text"/>
+</div>
+<div class="flex space-x-sm">
+<select class="bg-surface w-full border border-outline-variant rounded p-xs font-label-sm text-on-surface focus:border-primary outline-none">
+<option>Position: BTN</option>
+<option>Position: CO</option>
+</select>
+<input class="bg-surface w-full border border-outline-variant rounded p-xs font-data-lg text-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Current Bet ($)" type="number"/>
+</div>
+</div>
+<div class="flex flex-col justify-end">
+<button class="w-full bg-surface-bright border border-outline text-on-surface font-label-sm uppercase py-xs px-sm rounded hover:bg-surface-container-high transition-colors">Analyze Scenario</button>
+</div>
+</div>
+</div>
+<!-- Right Column: AI Action & Analytics (4 cols) -->
+<div class="col-span-12 xl:col-span-4 flex flex-col gap-gutter">
+<!-- Recommendation Banner -->
+<div class="bg-surface-container-high rounded-xl border-l-4 border-primary p-sm backdrop-blur-xl relative overflow-hidden shadow-lg shadow-primary/5">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl"></div>
+<h3 class="font-label-sm text-on-surface-variant uppercase tracking-widest mb-xs">Primary Action</h3>
+<div class="flex items-baseline space-x-sm">
+<span class="font-headline-md text-display-lg text-primary leading-none">RAISE</span>
+<span class="font-data-lg text-on-surface">3.5BB</span>
+</div>
+<div class="mt-sm pt-sm border-t border-outline-variant/50">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-sm text-on-surface-variant">Confidence</span>
+<span class="font-data-lg text-secondary text-sm">82%</span>
+</div>
+<p class="font-label-sm text-primary/80 mt-xs">GTO Range Advantage: +4.2%</p>
+</div>
+</div>
+<!-- Advanced Math Panel -->
+<div class="bg-surface-container rounded-lg border border-outline-variant p-sm">
+<h3 class="font-headline-md text-lg text-on-surface mb-sm border-b border-outline-variant pb-xs">Quantitative Breakdown</h3>
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-on-surface-variant uppercase">Pot Odds</span>
+<span class="font-data-lg text-sm text-on-surface">3:1 (25%)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-on-surface-variant uppercase">Implied Odds</span>
+<span class="font-data-lg text-sm text-secondary">+12.5% EV</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-on-surface-variant uppercase">SPR</span>
+<span class="font-data-lg text-sm text-on-surface">2.4</span>
+</div>
+</div>
+</div>
+<!-- Range Analyzer (Simplified Grid representation) -->
+<div class="bg-surface-container rounded-lg border border-outline-variant p-sm flex-1">
+<h3 class="font-headline-md text-lg text-on-surface mb-xs">Range Analyzer</h3>
+<p class="font-label-sm text-on-surface-variant mb-sm">Current Position vs Action</p>
+<div class="aspect-square bg-surface-container-lowest border border-outline-variant p-1 grid grid-cols-4 grid-rows-4 gap-px opacity-80 hover:opacity-100 transition-opacity">
+<!-- Simulated small grid, colored by action -->
+<div class="bg-error/80 hover:bg-error transition-colors"></div>
+<div class="bg-primary/80 hover:bg-primary transition-colors"></div>
+<div class="bg-surface-variant hover:bg-surface-bright transition-colors"></div>
+<div class="bg-surface-variant hover:bg-surface-bright transition-colors"></div>
+<div class="bg-primary/80 hover:bg-primary transition-colors"></div>
+<div class="bg-error/50 hover:bg-error transition-colors"></div>
+<div class="bg-primary/30 hover:bg-primary transition-colors"></div>
+<div class="bg-surface-variant hover:bg-surface-bright transition-colors"></div>
+<div class="bg-surface-variant hover:bg-surface-bright transition-colors"></div>
+<div class="bg-primary/30 hover:bg-primary transition-colors"></div>
+<div class="bg-surface-variant hover:bg-surface-bright transition-colors"></div>
+<div class="bg-surface-variant hover:bg-surface-bright transition-colors"></div>
+<div class="bg-surface-variant hover:bg-surface-bright transition-colors"></div>
+<div class="bg-surface-variant hover:bg-surface-bright transition-colors"></div>
+<div class="bg-surface-variant hover:bg-surface-bright transition-colors"></div>
+<div class="bg-surface-variant hover:bg-surface-bright transition-colors"></div>
+</div>
+<div class="flex justify-between mt-xs font-label-sm text-[10px] text-on-surface-variant">
+<span class="flex items-center"><span class="w-2 h-2 bg-error rounded-sm mr-1"></span> Raise</span>
+<span class="flex items-center"><span class="w-2 h-2 bg-primary rounded-sm mr-1"></span> Call</span>
+<span class="flex items-center"><span class="w-2 h-2 bg-surface-variant rounded-sm mr-1 border border-outline-variant"></span> Fold</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

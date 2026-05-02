@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Predictive Edge AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#e1e2ea",
+                        "surface-tint": "#edc152",
+                        "primary-fixed-dim": "#edc152",
+                        "on-primary-fixed": "#251a00",
+                        "on-primary-fixed-variant": "#5a4300",
+                        "error-container": "#93000a",
+                        "surface-dim": "#111319",
+                        "surface-container-high": "#272a30",
+                        "on-surface": "#e1e2ea",
+                        "inverse-primary": "#775a00",
+                        "primary-fixed": "#ffdf99",
+                        "on-tertiary-fixed": "#241a00",
+                        "surface-bright": "#36393f",
+                        "outline-variant": "#4e4636",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "background": "#111319",
+                        "outline": "#9a8f7c",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary": "#fed76a",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0b0e13",
+                        "inverse-on-surface": "#2e3036",
+                        "surface-variant": "#32353b",
+                        "secondary": "#4edea3",
+                        "on-secondary": "#003824",
+                        "on-primary": "#3f2e00",
+                        "tertiary-fixed": "#ffdf90",
+                        "tertiary-container": "#e1bb51",
+                        "secondary-container": "#00a572",
+                        "primary-container": "#e5b94b",
+                        "on-tertiary": "#3d2e00",
+                        "tertiary-fixed-dim": "#e9c258",
+                        "on-tertiary-container": "#604b00",
+                        "on-secondary-container": "#00311f",
+                        "on-primary-container": "#624a00",
+                        "surface-container-low": "#191c21",
+                        "primary": "#ffd675",
+                        "on-error": "#690005",
+                        "surface-container": "#1d2025",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-surface-variant": "#d1c5b0",
+                        "surface": "#111319",
+                        "on-background": "#e1e2ea",
+                        "surface-container-highest": "#32353b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "40px",
+                        "gutter": "20px",
+                        "xl": "64px",
+                        "base": "4px",
+                        "sm": "16px",
+                        "md": "24px",
+                        "xs": "8px",
+                        "margin": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Cormorant Garamond"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Cormorant Garamond"],
+                        "data-lg": ["JetBrains Mono"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "fontWeight": "600" }],
+                        "data-lg": ["32px", { "lineHeight": "1.0", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl border-b border-amber-500/20 shadow-2xl shadow-amber-500/10 flex justify-between items-center h-16 px-8 w-full max-w-full hidden md:flex">
+<div class="text-2xl font-black text-amber-500 tracking-tighter uppercase font-headline-md text-headline-md">
+            ELITE PRECISION
+        </div>
+<nav class="flex space-x-6 font-noto-serif text-sm tracking-tight font-label-sm text-label-sm">
+<a class="text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Strategy</a>
+<a class="text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Calculators</a>
+<a class="text-slate-400 hover:text-amber-200 transition-colors duration-300" href="#">Session Tracker</a>
+<a class="text-amber-400 border-b-2 border-amber-500 pb-1 scale-95 duration-150" href="#">Analytics</a>
+</nav>
+<div class="flex space-x-4 text-amber-500">
+<button class="hover:text-amber-200 transition-colors duration-300">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+<button class="hover:text-amber-200 transition-colors duration-300">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="hover:text-amber-200 transition-colors duration-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="User Premium Avatar" class="w-8 h-8 rounded-full border border-amber-500" data-alt="A small, circular avatar portrait of a sophisticated man in a dark, high-end casino setting, illuminated by subtle, dramatic lighting, reflecting an elite precision aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbeyDyNLat_hB7Bmw180Vwbip1pMqh8hZA7K7RpNMcJv5pCe10vbjXTf_nVqSEpKqPxlcsQ7729lZYjYn1ALVl8pjWebGvZSeS2nYDg0QruLQKznNVf5Flg0OqRrX_Kjx6bS-U_pT8B9YE80Za34FAIDflYjfsym2sYAQaY2w6rP7xVfjwomwhJZLQhvILWL6No61hahNE7NhydVYvW7ALqkblewH7NFLekd8EVIhqZh65g5zr7kJoH8q71oiM4OgLOrZ13wXoOy41"/>
+</div>
+</header>
+<div class="flex flex-1 pt-16 h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col py-6 space-y-4 bg-slate-950 fixed left-0 top-16 h-screen w-64 border-r border-amber-500/20 font-noto-serif uppercase tracking-widest text-xs z-40">
+<div class="px-6 pb-6 border-b border-amber-500/10 mb-4">
+<div class="flex items-center space-x-4">
+<img alt="Strategy Master Status" class="w-12 h-12 rounded-full border-2 border-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.3)]" data-alt="A circular icon showing a glowing golden crown or shield on a dark background, representing an elite strategy master status in a premium analytics interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_Z6tUwnDOkF0m7NUeElas6URFjQNkCmQ-4lqu-e_5P8MzibyyVZCQJ5q9cXcmBPgh7Thn1dhJcOE8GsGLpRR1dj2qF9D7ry-p3gzYbadChwK8xyZyQ9fnl__pt4zHyvLPslgSNIXFsCXY8YHiTr6UoGOAvLLikLdTTuKNf14BIc_rajy4uRq8KlZkoRLNp2bpxRKP1Xun21ET7xHzAODs3GZ2ZUdfN30Hs7g_WucixCB6vehl8mN8NmjfL4nY0dT3RelVKak7qzVv"/>
+<div>
+<div class="text-amber-500 font-bold font-label-sm text-label-sm">The Vault</div>
+<div class="text-slate-500 font-label-sm text-[10px]">Elite Tier</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col space-y-2 px-4">
+<a class="bg-amber-500/10 text-amber-500 border-l-4 border-amber-500 flex items-center space-x-3 px-4 py-3 translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined fill-icon">playing_cards</span>
+<span class="font-label-sm text-label-sm">Blackjack</span>
+</a>
+<a class="text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all flex items-center space-x-3 px-4 py-3" href="#">
+<span class="material-symbols-outlined">person_heart</span>
+<span class="font-label-sm text-label-sm">Baccarat</span>
+</a>
+<a class="text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all flex items-center space-x-3 px-4 py-3" href="#">
+<span class="material-symbols-outlined">diamond</span>
+<span class="font-label-sm text-label-sm">Roulette</span>
+</a>
+<a class="text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all flex items-center space-x-3 px-4 py-3" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-sm text-label-sm">Craps</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 mb-6 bg-gradient-to-r from-primary-container to-tertiary text-on-primary-container font-label-sm text-label-sm rounded uppercase tracking-wider hover:opacity-90 transition-opacity">
+                    Upgrade to Pro
+                </button>
+<div class="flex flex-col space-y-4">
+<a class="text-slate-500 hover:text-amber-400 transition-colors flex items-center space-x-3" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-sm text-label-sm">Support</span>
+</a>
+<a class="text-slate-500 hover:text-amber-400 transition-colors flex items-center space-x-3" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-sm text-label-sm">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-margin overflow-y-auto">
+<!-- Dashboard Header -->
+<div class="mb-lg">
+<h1 class="font-headline-md text-headline-md text-primary mb-xs">Predictive Edge AI</h1>
+<p class="text-on-surface-variant font-body-md text-body-md">Live Probability Streams &amp; Vision Alerts</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Live Video Feed Placeholder -->
+<div class="col-span-1 md:col-span-8 bg-surface-container-high rounded-xl border border-surface-variant relative overflow-hidden h-[400px]">
+<div class="absolute inset-0 bg-cover bg-center opacity-40" data-alt="A blurred, atmospheric wide shot of a live dealer casino table. The scene is dark with neon green and gold lighting, suggesting a high-stakes, hyper-technical environment. Subtle digital overlays or grid lines faintly crisscross the image, implying computer vision analysis." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAiHi-3JLbXWShHhag1k-0zJNoVdI3_OWNF0d07tBAWij-_X-ohOCluHoNNWJfZ97Pz8u47mQPHrYstocTyVkxUxACoKberVjdrMMu1LMKrRZPnftMLxxEwQ22kcjrsTTWJJM0nlPshukIImT7VOTivuLD0kGSjWhKLh6qPCxDbcUsl_8PW3xfU_3YCzvCy2W4CLsiz2bNcUdfnhlbQ_i529rq9Z-MWkcm8AQ4uHm2nnti4JXeGC00I7n589CTAFUGR8UTHV-FafnWx')"></div>
+<div class="absolute top-4 left-4 bg-surface-container/80 backdrop-blur-md border border-primary/30 rounded px-3 py-1 flex items-center space-x-2">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse shadow-[0_0_8px_rgba(78,222,163,0.8)]"></div>
+<span class="font-data-lg text-[14px] text-secondary">LIVE FEED</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div class="bg-surface-container/80 backdrop-blur-md border-l-4 border-primary rounded-r p-4 shadow-lg w-2/3">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-widest">Vision Alert</div>
+<div class="font-headline-md text-[20px] text-on-surface">Entry Point: High Shoe Penetration Detected</div>
+</div>
+<div class="bg-surface-container/80 backdrop-blur-md rounded border border-surface-variant p-2 flex space-x-2">
+<button class="p-1 hover:bg-surface-variant rounded transition-colors"><span class="material-symbols-outlined text-on-surface">fullscreen</span></button>
+<button class="p-1 hover:bg-surface-variant rounded transition-colors"><span class="material-symbols-outlined text-on-surface">tune</span></button>
+</div>
+</div>
+</div>
+<!-- Confidence Scores Sidebar -->
+<div class="col-span-1 md:col-span-4 flex flex-col gap-gutter">
+<!-- Score Card 1 -->
+<div class="bg-surface-container-high rounded-xl border border-outline-variant p-sm flex-1">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Player Advantage</h3>
+<span class="material-symbols-outlined text-primary">trending_up</span>
+</div>
+<div class="font-data-lg text-data-lg text-secondary drop-shadow-[0_0_10px_rgba(78,222,163,0.3)] mb-xs">+2.4%</div>
+<div class="w-full bg-surface-variant h-1 rounded-full overflow-hidden mt-4">
+<div class="bg-secondary h-full w-[70%]"></div>
+</div>
+</div>
+<!-- Score Card 2 -->
+<div class="bg-surface-container-high rounded-xl border border-outline-variant p-sm flex-1">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">True Count</h3>
+<span class="material-symbols-outlined text-tertiary">calculate</span>
+</div>
+<div class="font-data-lg text-data-lg text-primary drop-shadow-[0_0_10px_rgba(255,214,117,0.3)] mb-xs">+4.5</div>
+<div class="font-body-md text-[12px] text-on-surface-variant mt-2">Running: +18 / Decks: 4.0</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

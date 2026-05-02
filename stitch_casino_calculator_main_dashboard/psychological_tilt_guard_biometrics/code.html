@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Psychological Tilt Guard - Elite Precision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#e1e2ea",
+                        "surface-tint": "#edc152",
+                        "primary-fixed-dim": "#edc152",
+                        "on-primary-fixed": "#251a00",
+                        "on-primary-fixed-variant": "#5a4300",
+                        "error-container": "#93000a",
+                        "surface-dim": "#111319",
+                        "surface-container-high": "#272a30",
+                        "on-surface": "#e1e2ea",
+                        "inverse-primary": "#775a00",
+                        "primary-fixed": "#ffdf99",
+                        "on-tertiary-fixed": "#241a00",
+                        "surface-bright": "#36393f",
+                        "outline-variant": "#4e4636",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "background": "#111319",
+                        "outline": "#9a8f7c",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary": "#fed76a",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0b0e13",
+                        "inverse-on-surface": "#2e3036",
+                        "surface-variant": "#32353b",
+                        "secondary": "#4edea3",
+                        "on-secondary": "#003824",
+                        "on-primary": "#3f2e00",
+                        "tertiary-fixed": "#ffdf90",
+                        "tertiary-container": "#e1bb51",
+                        "secondary-container": "#00a572",
+                        "primary-container": "#e5b94b",
+                        "on-tertiary": "#3d2e00",
+                        "tertiary-fixed-dim": "#e9c258",
+                        "on-tertiary-container": "#604b00",
+                        "on-secondary-container": "#00311f",
+                        "on-primary-container": "#624a00",
+                        "surface-container-low": "#191c21",
+                        "primary": "#ffd675",
+                        "on-error": "#690005",
+                        "surface-container": "#1d2025",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-surface-variant": "#d1c5b0",
+                        "surface": "#111319",
+                        "on-background": "#e1e2ea",
+                        "surface-container-highest": "#32353b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "40px",
+                        "gutter": "20px",
+                        "xl": "64px",
+                        "base": "4px",
+                        "sm": "16px",
+                        "md": "24px",
+                        "xs": "8px",
+                        "margin": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Cormorant Garamond"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Cormorant Garamond"],
+                        "data-lg": ["JetBrains Mono"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "fontWeight": "600" }],
+                        "data-lg": ["32px", { "lineHeight": "1.0", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(18, 22, 30, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(237, 193, 82, 0.2);
+        }
+        .glow-active {
+            box-shadow: 0 0 20px rgba(229, 185, 75, 0.15);
+        }
+        .glow-danger {
+            box-shadow: 0 0 20px rgba(255, 180, 171, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex fixed left-0 top-16 h-screen w-64 border-r border-amber-500/10 border-r border-amber-500/20 bg-slate-950 flex flex-col py-6 space-y-4 z-40">
+<div class="px-6 mb-8">
+<h2 class="text-amber-500 font-bold font-headline-md text-headline-md tracking-tighter uppercase">The Vault</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Elite Tier</p>
+</div>
+<div class="flex-1 space-y-2 px-4">
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-label-sm text-label-sm uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="spades">playing_cards</span>
+<span>Blackjack</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-label-sm text-label-sm uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="hearts">person_heart</span>
+<span>Baccarat</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-label-sm text-label-sm uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="diamond">diamond</span>
+<span>Roulette</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-label-sm text-label-sm uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="clubs">groups</span>
+<span>Craps</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded bg-amber-500/10 text-amber-500 border-l-4 border-amber-500 Active: translate-x-1 duration-200 font-label-sm text-label-sm uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="monitor_heart">monitor_heart</span>
+<span>Tilt Guard</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-label-sm text-label-sm uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="style">style</span>
+<span>Poker</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-slate-500 hover:bg-slate-900 hover:text-amber-400 transition-all font-label-sm text-label-sm uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="token">token</span>
+<span>Crypto Originals</span>
+</a>
+</div>
+<div class="px-6 py-4 mt-auto">
+<button class="w-full bg-gradient-to-r from-[#e5b94b] to-[#ffd76a] text-[#251a00] font-label-sm text-label-sm py-3 rounded font-bold uppercase tracking-wider hover:opacity-90 transition-opacity">Upgrade to Pro</button>
+</div>
+<div class="px-4 space-y-2 pb-4">
+<a class="flex items-center space-x-3 px-4 py-2 rounded text-slate-500 hover:text-amber-400 transition-colors font-label-sm text-label-sm uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help_outline">help_outline</span>
+<span>Support</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2 rounded text-slate-500 hover:text-amber-400 transition-colors font-label-sm text-label-sm uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 pt-16 min-h-screen bg-surface-container-lowest">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl border-b border-amber-500/20 shadow-2xl shadow-amber-500/10 flex justify-between items-center h-16 px-8 w-full max-w-full md:pl-72">
+<div class="flex items-center space-x-8">
+<h1 class="text-2xl font-black text-amber-500 tracking-tighter uppercase">ELITE PRECISION</h1>
+<nav class="hidden lg:flex space-x-6">
+<a class="text-slate-400 font-noto-serif text-sm tracking-tight hover:text-amber-200 transition-colors duration-300" href="#">Strategy</a>
+<a class="text-slate-400 font-noto-serif text-sm tracking-tight hover:text-amber-200 transition-colors duration-300" href="#">Calculators</a>
+<a class="text-amber-400 border-b-2 border-amber-500 pb-1 font-noto-serif text-sm tracking-tight Active: scale-95 duration-150" href="#">Session Tracker</a>
+<a class="text-slate-400 font-noto-serif text-sm tracking-tight hover:text-amber-200 transition-colors duration-300" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center space-x-6">
+<div class="hidden md:flex items-center bg-surface-variant rounded-full px-4 py-1.5 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant mr-2 text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none text-on-surface focus:ring-0 p-0 text-sm w-48 placeholder-on-surface-variant font-body-md text-body-md" placeholder="Search parameters..." type="text"/>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-amber-500 hover:text-amber-200 transition-colors">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</button>
+<button class="text-amber-500 hover:text-amber-200 transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="text-amber-500 hover:text-amber-200 transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden border border-amber-500/30">
+<img alt="User Premium Avatar" class="w-full h-full object-cover" data-alt="A close-up, high-contrast studio portrait of a sophisticated male subject, dimly lit with sharp cinematic lighting to create deep shadows and bright highlights. The overall aesthetic matches the 'Elite Precision' dark mode design system, featuring cool deep blues and warm gold tones. The subject exudes a calm, authoritative demeanor suitable for a premium casino or trading platform user profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqqOmn7xJyHK4zsoSdzfV5fuURyQrUBYkgyVGqnTO7JezPHO8Co87WebllWp8S5_ZVyC_VzVdRDeYVzKUN_L38BvXuZA42_NlzUfkaM1V40PmSt1A0CyO02byrEXrP1iK1AEhSGf2c64uBN16Asv694D5Lv7JDd1dWHsL96SiWCXEJ02Azcq5yIy9F7CA51ftRGaQG6t5iebmbr-llOkIGM96jxkTYfblD60Kwo__zW_RqKMZ85j9uxDO2vsApSlPKuayBagY0fqiU"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Arena (Dashboard Content) -->
+<div class="p-margin max-w-[1600px] mx-auto space-y-md">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-lg">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-2">Tilt Guard</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Biometric stress monitoring and session variance protection.</p>
+</div>
+<div class="mt-4 md:mt-0 flex items-center space-x-4">
+<div class="flex items-center space-x-2 bg-surface-container-high px-4 py-2 rounded border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-secondary uppercase">Apple Watch Synced</span>
+</div>
+<button class="bg-surface border border-outline text-on-surface px-4 py-2 rounded font-label-sm text-label-sm uppercase hover:bg-surface-variant transition-colors flex items-center">
+<span class="material-symbols-outlined mr-2 text-sm" data-icon="tune">tune</span> Configure Triggers
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+<!-- Main Biometric Gauge (Spans 4 cols) -->
+<div class="md:col-span-4 glass-panel rounded-xl p-6 flex flex-col justify-between glow-danger relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-error text-3xl" data-icon="warning">warning</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Tilt Risk Level</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-6">Current Session Status</p>
+</div>
+<div class="flex flex-col items-center justify-center py-4">
+<!-- Simulated Radial Gauge -->
+<div class="relative w-48 h-48 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<!-- Background Track -->
+<circle cx="50" cy="50" fill="none" r="45" stroke="#272a30" stroke-dasharray="283" stroke-dashoffset="0" stroke-width="8"></circle>
+<!-- Progress Track (High Risk = Orange/Red) -->
+<circle class="transition-all duration-1000" cx="50" cy="50" fill="none" r="45" stroke="url(#riskGradient)" stroke-dasharray="283" stroke-dashoffset="70" stroke-width="8"></circle>
+<defs>
+<lineargradient id="riskGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#e1bb51"></stop>
+<stop offset="100%" stop-color="#ffb4ab"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-data-lg text-data-lg text-error">78%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Elevated</span>
+</div>
+</div>
+</div>
+<div class="mt-6 space-y-3">
+<div class="flex justify-between items-center border-t border-outline-variant pt-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Heart Rate (BPM)</span>
+<span class="font-data-lg text-lg text-primary">112 <span class="text-xs text-on-surface-variant ml-1 font-label-sm">↑15</span></span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Skin Conductance (μS)</span>
+<span class="font-data-lg text-lg text-error">4.2 <span class="text-xs text-on-surface-variant ml-1 font-label-sm">↑0.8</span></span>
+</div>
+</div>
+</div>
+<!-- Emotional Baseline Chart (Spans 8 cols) -->
+<div class="md:col-span-8 glass-panel rounded-xl p-6 flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Emotional Baseline vs. Variance</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Last 60 Minutes Correlation</p>
+</div>
+<div class="flex space-x-2">
+<span class="flex items-center text-xs font-label-sm text-on-surface-variant"><span class="w-3 h-3 bg-secondary rounded-sm mr-2"></span> EV Path</span>
+<span class="flex items-center text-xs font-label-sm text-on-surface-variant"><span class="w-3 h-3 bg-error rounded-sm mr-2"></span> Stress Index</span>
+</div>
+</div>
+<div class="flex-1 relative w-full h-64 bg-surface-container-lowest rounded border border-outline-variant/50 overflow-hidden flex items-end p-4">
+<!-- Simulated Chart Area -->
+<div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(#272a30 1px, transparent 1px), linear-gradient(90deg, #272a30 1px, transparent 1px); background-size: 20px 20px;"></div>
+<!-- EV Line (Green/Gold) -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path class="drop-shadow-[0_0_5px_rgba(78,222,163,0.5)]" d="M0,80 Q10,70 20,75 T40,60 T60,80 T80,50 T100,60" fill="none" stroke="#4edea3" stroke-width="2"></path>
+<!-- Stress Line (Red) spiking inverse to EV drops -->
+<path class="drop-shadow-[0_0_5px_rgba(255,180,171,0.5)]" d="M0,90 Q10,85 20,88 T40,70 T60,40 T80,30 T100,20" fill="none" stroke="#ffb4ab" stroke-dasharray="4" stroke-width="2"></path>
+</svg>
+<!-- Axis Labels -->
+<div class="absolute bottom-1 left-2 font-label-sm text-[10px] text-on-surface-variant">-60m</div>
+<div class="absolute bottom-1 right-2 font-label-sm text-[10px] text-on-surface-variant">Now</div>
+</div>
+</div>
+<!-- Auto-Lock Intervention Module (Spans 6 cols) -->
+<div class="md:col-span-6 glass-panel rounded-xl p-6 border-l-4 border-l-primary relative">
+<div class="absolute top-4 right-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary-container drop-shadow-[0_0_8px_rgba(0,165,114,0.4)]"></div>
+</label>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Auto-Lock Trigger</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 pr-12">Automatically freeze session logging and display a hard stop warning when stress metrics exceed the critical threshold for &gt; 3 minutes.</p>
+<div class="bg-surface-container-low rounded p-4 border border-outline-variant">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-sm text-label-sm text-on-surface uppercase">Current Threshold</span>
+<span class="font-data-lg text-xl text-primary">85% <span class="text-xs font-label-sm text-on-surface-variant">Risk Level</span></span>
+</div>
+<input class="w-full h-1 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-primary" max="100" min="50" type="range" value="85"/>
+<div class="flex justify-between mt-2 font-label-sm text-[10px] text-on-surface-variant">
+<span>Permissive (50%)</span>
+<span>Strict (100%)</span>
+</div>
+</div>
+</div>
+<!-- Discipline Drills (Spans 6 cols) -->
+<div class="md:col-span-6 glass-panel rounded-xl p-6 bg-gradient-to-br from-surface-container to-surface-container-lowest">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Discipline Interventions</h3>
+<div class="space-y-3">
+<!-- Breathing Prompt -->
+<div class="bg-surface border border-outline-variant rounded p-4 flex items-center justify-between hover:border-primary/50 transition-colors cursor-pointer group">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary group-hover:bg-primary-container/20">
+<span class="material-symbols-outlined" data-icon="air">air</span>
+</div>
+<div>
+<h4 class="font-label-sm text-sm text-on-surface font-bold uppercase tracking-wide">Box Breathing Drill</h4>
+<p class="font-label-sm text-[11px] text-on-surface-variant mt-1">4s In | 4s Hold | 4s Out | 4s Hold</p>
+</div>
+</div>
+<button class="bg-transparent border border-primary text-primary px-3 py-1 rounded font-label-sm text-xs uppercase hover:bg-primary/10">Start</button>
+</div>
+<!-- Logic Reset Quiz -->
+<div class="bg-surface border border-outline-variant rounded p-4 flex items-center justify-between hover:border-primary/50 transition-colors cursor-pointer group">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary group-hover:bg-secondary-container/20">
+<span class="material-symbols-outlined" data-icon="calculate">calculate</span>
+</div>
+<div>
+<h4 class="font-label-sm text-sm text-on-surface font-bold uppercase tracking-wide">Variance Reality Check</h4>
+<p class="font-label-sm text-[11px] text-on-surface-variant mt-1">Review standard deviation probability</p>
+</div>
+</div>
+<button class="bg-transparent border border-outline text-on-surface px-3 py-1 rounded font-label-sm text-xs uppercase hover:bg-surface-variant">Review</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
